@@ -70,23 +70,14 @@
       <span id="toast-msg" class="leading-snug">Updated</span>
     </div>
 
-    <!-- TOP DEMO SWITCHER BAR -->
-    <div class="bg-[#1D1E20] text-white px-4 py-2 border-b border-slate-700 space-y-1.5">
-      <div class="flex items-center justify-between gap-2">
-        <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Demo Switcher</span>
-        <div class="flex items-center gap-1.5">
-          <a href="dealer.html" class="px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 text-[10px] font-bold text-white">Dealer</a>
-          <a href="customer.html" class="px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 text-[10px] font-bold text-white">BPI App</a>
-          <a href="dashboard.html" class="px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 text-[10px] font-bold text-white">RLG</a>
-          <button type="button" onclick="disconnectRlgProfile()" class="px-2 py-0.5 rounded bg-rose-600 hover:bg-rose-700 text-[10px] font-extrabold text-white" title="Disconnect selected RLG profile & switch to decoy">
-            Disconnect RLG
-          </button>
-        </div>
-      </div>
-      <div class="flex items-center justify-between gap-2">
-        <p class="text-[9.5px] text-slate-300 leading-tight">Demo account selector &amp; links do not appear in production.</p>
-        <select id="vybe-cust-switcher" onchange="switchVybeAccount(this.value)" aria-label="Demo Account Switcher" class="rounded-full bg-white/15 border border-white/20 px-2 py-0.5 text-[10px] font-bold text-white max-w-[175px]">
-        </select>
+    <!-- TOP DEMO CONTROLS BAR -->
+    <div class="bg-[#1D1E20] text-white px-4 py-2 border-b border-slate-700 flex items-center justify-between gap-2">
+      <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">RLG Sync Controls</span>
+      <div class="flex items-center gap-1.5">
+        <a href="dashboard.html" class="px-2.5 py-0.5 rounded bg-white/10 hover:bg-white/20 text-[10px] font-bold text-white">RLG</a>
+        <button type="button" onclick="disconnectRlgProfile()" class="px-2.5 py-0.5 rounded bg-rose-600 hover:bg-rose-700 text-[10px] font-extrabold text-white" title="Disconnect selected RLG profile & switch to decoy">
+          Disconnect RLG
+        </button>
       </div>
     </div>
 
@@ -136,7 +127,7 @@
             <div class="flex items-center gap-1.5">
               <span class="w-6 h-6 rounded-full border-2 border-[#C9A227] text-[#C9A227] text-[11px] font-extrabold flex items-center justify-center">₱</span>
               <span class="text-[10px] font-bold text-[#6C757D]">PHP</span>
-              <span id="home-wallet-bal" class="text-[15px] font-extrabold text-[#1D1E20]">88.00</span>
+              <span id="home-wallet-bal" class="text-[15px] font-extrabold text-[#1D1E20]">10,000.00</span>
             </div>
             <span class="text-[#E31C25] font-extrabold text-sm">&rsaquo;</span>
           </div>
@@ -150,7 +141,7 @@
           <div class="mt-2 flex items-center justify-between">
             <div class="flex items-center gap-1.5">
               <span class="w-6 h-6 rounded-full border-2 border-[#C9A227] text-[#C9A227] text-[11px] font-extrabold flex items-center justify-center">&#9733;</span>
-              <span id="home-rewards-pts" class="text-[15px] font-extrabold text-[#1D1E20]">2450</span>
+              <span id="home-rewards-pts" class="text-[15px] font-extrabold text-[#1D1E20]">500</span>
             </div>
             <span class="text-[#E31C25] font-extrabold text-sm">&rsaquo;</span>
           </div>
@@ -158,7 +149,7 @@
       </section>
 
       <!-- NO LOAN LINKED EMPTY STATE (FOR DECOY / DISCONNECTED PROFILE) -->
-      <section id="home-no-loan-section" class="hidden px-4 mt-4">
+      <section id="home-no-loan-section" class="px-4 mt-4">
         <div class="vybe-card p-5 border-2 border-dashed border-slate-300 text-center space-y-3">
           <div class="w-12 h-12 rounded-2xl bg-rose-50 text-[#E31C25] mx-auto flex items-center justify-center text-xl font-extrabold">
             &#127949;
@@ -167,7 +158,7 @@
             <span class="px-2 py-0.5 rounded-full bg-slate-100 text-[#6C757D] text-[10px] font-extrabold uppercase tracking-wider">No Loan Connected</span>
             <h2 class="text-sm font-extrabold text-[#1D1E20]">Track Your BPI Motorcycle Loan</h2>
             <p class="text-[11px] text-[#6C757D] leading-relaxed">
-              Enter your BPI Loan Account Number to link your motorcycle loan, view balances, sync with RLG, and earn RE-VYBE cashback.
+              Type in your BPI Loan Account Number to link your motorcycle loan, view balances, sync with RLG, and earn RE-VYBE cashback.
             </p>
           </div>
           <button type="button" onclick="openAddLoanModal()" class="w-full py-3 rounded-full bg-[#E31C25] hover:bg-red-700 text-white text-xs font-extrabold shadow-md">
@@ -177,7 +168,7 @@
       </section>
 
       <!-- Integrated BPI Motorcycle Loan Quick-Pay Card -->
-      <section id="home-loan-section" class="px-4 mt-4">
+      <section id="home-loan-section" class="hidden px-4 mt-4">
         <div class="vybe-card p-4 border-l-4 border-[#E31C25] space-y-3">
           <div class="flex items-start justify-between gap-2">
             <div>
@@ -222,7 +213,7 @@
       </section>
 
       <!-- CUSTOMER JOURNEY METER CARD -->
-      <section id="home-journey-section" class="px-4 mt-4">
+      <section id="home-journey-section" class="hidden px-4 mt-4">
         <div onclick="openVybeJourneyModal()" class="rounded-2xl bg-gradient-to-r from-[#0077B6] via-[#0096C7] to-[#00B4D8] p-4 text-white shadow-md cursor-pointer space-y-2.5 active:scale-[0.99] transition-transform">
           <div class="flex items-center justify-between">
             <span class="text-[10px] font-extrabold uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full">Your Journey</span>
@@ -289,7 +280,7 @@
         <p class="text-xs font-extrabold text-[#1D1E20]">Available Balance</p>
         <div class="flex items-baseline justify-center gap-1">
           <span class="text-xs font-bold text-[#6C757D]">PHP</span>
-          <span id="wallet-detail-bal" class="text-3xl font-extrabold text-[#1D1E20]">88.00</span>
+          <span id="wallet-detail-bal" class="text-3xl font-extrabold text-[#1D1E20]">10,000.00</span>
         </div>
         <button type="button" onclick="openAddMoneyModal()" class="px-7 py-2.5 rounded-full bg-[#E31C25] hover:bg-red-700 text-white text-xs font-extrabold shadow-md">
           + Add Money
@@ -366,14 +357,14 @@
 
             <div class="my-2 text-center">
               <p class="text-[10px] font-bold opacity-85 uppercase">Total Rewards Points</p>
-              <strong id="rewards-big-pts" class="text-2xl font-extrabold block leading-tight mt-0.5">2,450</strong>
+              <strong id="rewards-big-pts" class="text-2xl font-extrabold block leading-tight mt-0.5">500</strong>
             </div>
 
             <div class="space-y-1">
               <div class="w-full h-1.5 rounded-full bg-black/15 overflow-hidden">
-                <div id="tier-mini-bar" class="h-full bg-current rounded-full transition-all" style="width: 60%"></div>
+                <div id="tier-mini-bar" class="h-full bg-current rounded-full transition-all" style="width: 12%"></div>
               </div>
-              <p id="tier-pts-needed" class="text-[9.5px] font-extrabold leading-tight">1,551 pts until PREMIUM</p>
+              <p id="tier-pts-needed" class="text-[9.5px] font-extrabold leading-tight">3,501 pts until PREMIUM</p>
             </div>
           </div>
 
@@ -397,7 +388,7 @@
               </div>
               <div class="flex items-center justify-between">
                 <span class="text-[#6C757D]">Raffle Entries:</span>
-                <strong id="bpi-rew-total-raffles" class="text-[#E31C25]">3 entries</strong>
+                <strong id="bpi-rew-total-raffles" class="text-[#E31C25]">0 entries</strong>
               </div>
             </div>
           </div>
@@ -470,7 +461,7 @@
         <div class="space-y-2.5 pt-2 border-t border-slate-200">
           <div class="flex items-center justify-between">
             <h2 class="text-sm font-extrabold text-[#1D1E20]">RE-VYBE Rebates &amp; Raffles</h2>
-            <span id="myrew-raffle-pill" class="text-xs font-bold text-emerald-700">3 Raffle Entries</span>
+            <span id="myrew-raffle-pill" class="text-xs font-bold text-emerald-700">0 Raffle Entries</span>
           </div>
           <div id="myrew-rebates-list" class="vybe-card p-3.5 space-y-2"></div>
         </div>
@@ -494,8 +485,8 @@
           <div class="w-14 h-14 rounded-full bg-[#1D1E20] text-white mx-auto flex items-center justify-center text-xl font-extrabold">
             &#128100;
           </div>
-          <p id="profile-full-name" class="text-sm font-extrabold uppercase text-[#1D1E20] pt-1">CARLO MENDOZA</p>
-          <p id="profile-loan-id" class="text-xs font-bold text-[#6C757D]">LN-2026-9001</p>
+          <p id="profile-full-name" class="text-sm font-extrabold uppercase text-[#1D1E20] pt-1">MIGUEL SANTOS</p>
+          <p id="profile-loan-id" class="text-xs font-bold text-[#6C757D]">No Loan Linked &bull; Makati City</p>
         </div>
 
         <div class="px-4 pt-1 flex items-center justify-between text-[11px] font-bold">
@@ -517,13 +508,13 @@
 
         <div class="vybe-card divide-y divide-slate-100">
           <div class="p-3.5 flex items-center justify-between">
-            <span class="text-xs font-extrabold text-[#1D1E20]">Referral Code : <strong id="profile-ref-code">CAR9001VYB</strong></span>
+            <span class="text-xs font-extrabold text-[#1D1E20]">Referral Code : <strong id="profile-ref-code">MIG0001VYB</strong></span>
             <span class="text-[#E31C25] text-xs font-bold">Copy</span>
           </div>
           <button type="button" onclick="openAddLoanModal()" class="w-full p-3.5 flex items-center justify-between text-left hover:bg-slate-50">
             <div>
               <span class="text-xs font-extrabold text-[#1D1E20] block">+ Add / Link Loan Number</span>
-              <span class="text-[10px] text-emerald-700 font-bold">Connect a BPI Motorcycle Loan to track &amp; sync with RLG</span>
+              <span class="text-[10px] text-emerald-700 font-bold">Type your BPI Motorcycle Loan number to track &amp; sync with RLG</span>
             </div>
             <span class="text-[#E31C25] font-extrabold text-sm">&rsaquo;</span>
           </button>
@@ -592,15 +583,15 @@
           <div class="p-3 rounded-xl bg-[#F8F9FA] text-xs space-y-1">
             <div class="flex justify-between">
               <span class="text-[#6C757D]">Scheduled Debit Amount:</span>
-              <strong id="setting-scheduled-amt" class="text-[#1D292A]">PHP 3,040.00</strong>
+              <strong id="setting-scheduled-amt" class="text-[#1D292A]">No Loan Linked</strong>
             </div>
             <div class="flex justify-between">
               <span class="text-[#6C757D]">RE-VYBE Reward on Debit:</span>
-              <strong id="setting-rebate-amt" class="text-emerald-700">₱25.00 (50% of ₱50) + 1 Raffle Entry</strong>
+              <strong id="setting-rebate-amt" class="text-emerald-700">—</strong>
             </div>
             <div class="flex justify-between">
               <span class="text-[#6C757D]">Current VYBE eWallet Balance:</span>
-              <strong id="setting-wallet-bal" class="text-[#E31C25]">PHP 88.00</strong>
+              <strong id="setting-wallet-bal" class="text-[#E31C25]">PHP 10,000.00</strong>
             </div>
           </div>
         </div>
@@ -641,7 +632,7 @@
     </nav>
   </div>
 
-  <!-- MODAL: ADD / LINK LOAN NUMBER -->
+  <!-- MODAL: ADD / LINK LOAN NUMBER (TYPE ONLY) -->
   <div id="vybe-addloan-modal" onclick="if(event.target===this) closeAddLoanModal()" class="fixed inset-0 z-[70] hidden bg-black/60 flex items-end justify-center">
     <div class="bg-white w-full max-w-[430px] rounded-t-3xl p-5 space-y-4">
       <div class="flex items-center justify-between">
@@ -653,18 +644,13 @@
       </div>
 
       <p class="text-xs text-[#6C757D] leading-relaxed">
-        Type your BPI Motorcycle Loan Account Number below to track your balance in VYBE and reflect your active profile in RLG.
+        Enter your BPI Motorcycle Loan Account Number below to track your balance in VYBE and reflect your active loan in RLG.
       </p>
 
       <div class="space-y-1.5">
         <label for="add-loan-number-input" class="block text-xs font-extrabold text-[#1D1E20]">Loan Account Number</label>
-        <input id="add-loan-number-input" type="text" placeholder="e.g. LN-2026-9001" onkeydown="if(event.key==='Enter') submitAddLoanNumber()" class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-sm font-extrabold uppercase tracking-wider text-[#1D1E20] focus:outline-none focus:border-[#E31C25]" />
-        <p id="add-loan-error" class="hidden text-[11px] font-bold text-[#E31C25]">Loan number not found in RLG records.</p>
-      </div>
-
-      <div class="space-y-1.5">
-        <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#6C757D]">Available RLG Loan Numbers (Tap to fill)</p>
-        <div id="add-loan-quick-chips" class="flex flex-wrap gap-1.5"></div>
+        <input id="add-loan-number-input" type="text" autocomplete="off" placeholder="Type your loan number (e.g. LN-2026-9001)" oninput="document.getElementById('add-loan-error').classList.add('hidden')" onkeydown="if(event.key==='Enter') submitAddLoanNumber()" class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-sm font-extrabold uppercase tracking-wider text-[#1D1E20] focus:outline-none focus:border-[#E31C25]" />
+        <p id="add-loan-error" class="hidden text-[11px] font-bold text-[#E31C25]">Loan number not found. Please check your loan documents and try again.</p>
       </div>
 
       <button type="button" onclick="submitAddLoanNumber()" class="w-full py-3.5 rounded-full bg-[#E31C25] hover:bg-red-700 text-white text-xs font-extrabold shadow-md">
@@ -800,7 +786,7 @@
       <div class="p-3 rounded-xl bg-[#F8F9FA] flex items-center justify-between text-xs">
         <span class="text-[#6C757D]">VYBE eWallet Available:</span>
         <div class="flex items-center gap-2">
-          <strong id="vpay-wallet-bal" class="text-[#1D1E20]">PHP 88.00</strong>
+          <strong id="vpay-wallet-bal" class="text-[#1D1E20]">PHP 10,000.00</strong>
           <button type="button" onclick="closeLoanPayModal(); openAddMoneyModal();" class="text-[10px] font-extrabold text-[#E31C25] underline">+ Top Up</button>
         </div>
       </div>
@@ -985,7 +971,6 @@
     const LOGS_KEY = 'bpi_rlg_shared_payments_v3';
     const ACTIVE_CUSTOMER_KEY = 'bpi_rlg_active_customer_id_v3';
     const RLG_DISCONNECTED_KEY = 'bpi_rlg_disconnected_v3';
-    const VYBE_PROFILE_KEY = 'bpi_vybe_active_profile_v3';
     const DECOY_LINKED_LOANS_KEY = 'bpi_vybe_decoy_linked_loans_v3';
     const VYBE_STATE_KEY = 'bpi_vybe_wallet_state_v3';
     const FULL_MONTHLY_CASHBACK_CAP = 50;
@@ -993,8 +978,7 @@
     const DECOY_PROFILE = {
       id: 'DECOY-001',
       name: 'Miguel Santos',
-      location: 'Makati City',
-      isDecoy: true
+      location: 'Makati City'
     };
 
     const STANDARD_BORROWERS_SEED = [
@@ -1015,8 +999,6 @@
       { name: 'RED VVIP', min: 26001, max: 99999999, rangeText: '26001 to 99999999 points', bgClass: 'bg-[#F42419]', textClass: 'text-white' }
     ];
 
-    const VARIED_MOCK_POINTS = [2450, 8420, 1650, 18900, 3100, 36942, 6250, 29400];
-
     let activeTierModalSlide = 0;
 
     function getDecoyLinkedLoans() {
@@ -1029,30 +1011,15 @@
 
     function getCurrentVybeContext() {
       const borrowers = getSharedBorrowers();
-      const profileId = localStorage.getItem(VYBE_PROFILE_KEY) || localStorage.getItem(ACTIVE_CUSTOMER_KEY) || borrowers[0].id;
       const decoyLinked = getDecoyLinkedLoans();
+      const activeLoanId = decoyLinked[0] || null;
+      const loan = activeLoanId ? borrowers.find(b => b.id === activeLoanId) || null : null;
 
-      if (profileId === DECOY_PROFILE.id) {
-        const activeLoanId = decoyLinked[0] || null;
-        const loan = activeLoanId ? borrowers.find(b => b.id === activeLoanId) || null : null;
-        return {
-          profileId: DECOY_PROFILE.id,
-          isDecoy: true,
-          displayName: DECOY_PROFILE.name,
-          displayLocation: DECOY_PROFILE.location,
-          loan,
-          stateKey: DECOY_PROFILE.id
-        };
-      }
-
-      const loan = borrowers.find(b => b.id === profileId) || borrowers[0];
       return {
-        profileId: loan.id,
-        isDecoy: false,
-        displayName: loan.name,
-        displayLocation: loan.location,
+        displayName: DECOY_PROFILE.name,
+        displayLocation: loan ? loan.location : DECOY_PROFILE.location,
         loan,
-        stateKey: loan.id
+        stateKey: DECOY_PROFILE.id
       };
     }
 
@@ -1098,18 +1065,11 @@
     }
 
     function openAddLoanModal() {
-      const borrowers = getSharedBorrowers();
       const input = document.getElementById('add-loan-number-input');
       const err = document.getElementById('add-loan-error');
-      const chips = document.getElementById('add-loan-quick-chips');
 
       input.value = '';
       err.classList.add('hidden');
-      chips.innerHTML = borrowers.map(b => `
-        <button type="button" onclick="document.getElementById('add-loan-number-input').value='${b.id}'; document.getElementById('add-loan-error').classList.add('hidden');" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-rose-50 hover:text-[#E31C25] border border-slate-200 text-[10.5px] font-extrabold text-[#1D1E20]">
-          ${b.id} (${b.name.split(' ')[0]})
-        </button>
-      `).join('');
 
       document.getElementById('vybe-addloan-modal').classList.remove('hidden');
       setTimeout(() => input.focus(), 80);
@@ -1123,7 +1083,7 @@
       const rawVal = document.getElementById('add-loan-number-input').value.trim().toUpperCase();
       const err = document.getElementById('add-loan-error');
       if (!rawVal) {
-        err.textContent = 'Please type a valid BPI Loan Account Number.';
+        err.textContent = 'Please type your BPI Loan Account Number.';
         err.classList.remove('hidden');
         return;
       }
@@ -1131,28 +1091,23 @@
       const borrowers = getSharedBorrowers();
       const matched = borrowers.find(b => b.id.toUpperCase() === rawVal);
       if (!matched) {
-        err.textContent = `Loan "${rawVal}" was not found in RLG. Check the loan number and try again.`;
+        err.textContent = `Loan "${rawVal}" was not found. Please check your loan number and try again.`;
         err.classList.remove('hidden');
         return;
       }
 
-      const ctx = getCurrentVybeContext();
-      if (ctx.isDecoy) {
-        const linked = getDecoyLinkedLoans().filter(id => id !== matched.id);
-        linked.unshift(matched.id);
-        saveDecoyLinkedLoans(linked);
+      const linked = getDecoyLinkedLoans().filter(id => id !== matched.id);
+      linked.unshift(matched.id);
+      saveDecoyLinkedLoans(linked);
 
-        const vState = getBorrowerVybeState(DECOY_PROFILE.id);
-        vState.notifications.unshift({
-          type: 'success',
-          title: `Loan ${matched.id} Linked & Synced with RLG`,
-          body: `${matched.unit} (${matched.id}) is now connected to your VYBE profile and active in RLG.`,
-          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-        });
-        saveBorrowerVybeState(DECOY_PROFILE.id, vState);
-      } else {
-        localStorage.setItem(VYBE_PROFILE_KEY, matched.id);
-      }
+      const vState = getBorrowerVybeState(DECOY_PROFILE.id);
+      vState.notifications.unshift({
+        type: 'success',
+        title: `Loan ${matched.id} Linked & Synced with RLG`,
+        body: `${matched.unit} (${matched.id}) is now connected to your VYBE profile and active in RLG.`,
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      });
+      saveBorrowerVybeState(DECOY_PROFILE.id, vState);
 
       // Reflect active loan selection in RLG (dashboard.html)
       localStorage.setItem(ACTIVE_CUSTOMER_KEY, matched.id);
@@ -1165,7 +1120,6 @@
 
     function disconnectRlgProfile() {
       saveDecoyLinkedLoans([]);
-      localStorage.setItem(VYBE_PROFILE_KEY, DECOY_PROFILE.id);
       localStorage.removeItem(ACTIVE_CUSTOMER_KEY);
       localStorage.setItem(RLG_DISCONNECTED_KEY, 'true');
 
@@ -1173,12 +1127,12 @@
       vState.notifications.unshift({
         type: 'info',
         title: 'Disconnected from RLG Profile',
-        body: 'You are now on the basic decoy VYBE profile with no linked loan. Tap "+ Add Loan Number" anytime to track a loan in RLG.',
+        body: 'Your loan has been unlinked and RLG is disconnected. Tap "+ Add Loan Number" anytime to track a loan.',
         time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       });
       saveBorrowerVybeState(DECOY_PROFILE.id, vState);
 
-      showToast('RLG profile disconnected. Switched to basic decoy profile.');
+      showToast('RLG profile disconnected. Returned to decoy profile without a loan.');
       openVybeScreen('home');
     }
 
@@ -1228,48 +1182,23 @@
     function getBorrowerVybeState(id) {
       const map = getVybeStateMap();
       if (!map[id]) {
-        if (id === DECOY_PROFILE.id) {
-          map[id] = {
-            walletBalance: 10000.00,
-            rewardPoints: 500,
-            raffleEntries: 0,
-            autoDebitEnabled: false,
-            autoDebitFreq: 'semi',
-            rebates: [],
-            redeemedRewards: [],
-            notifications: [
-              {
-                type: 'info',
-                title: 'Welcome to VYBE by BPI',
-                body: 'No motorcycle loan is linked yet. Tap "+ Add Loan Number" to connect your BPI loan and sync with RLG.',
-                time: 'Today'
-              }
-            ]
-          };
-        } else {
-          const list = getSharedBorrowers();
-          const idx = Math.max(0, list.findIndex(item => item.id === id));
-          const defaultPts = VARIED_MOCK_POINTS[idx % VARIED_MOCK_POINTS.length];
-          const defaultWallets = [4250.00, 9850.00, 11200.00, 7420.00, 3200.00, 6100.00, 12500.00, 15400.00];
-
-          map[id] = {
-            walletBalance: defaultWallets[idx % defaultWallets.length],
-            rewardPoints: defaultPts,
-            raffleEntries: (idx % 4) + 1,
-            autoDebitEnabled: idx % 2 === 1,
-            autoDebitFreq: 'semi',
-            rebates: [],
-            redeemedRewards: [],
-            notifications: [
-              {
-                type: 'info',
-                title: 'BPI RE-VYBE: Return and Earn Active',
-                body: 'Pay your full monthly BPI Motorcycle Loan via VYBE eWallet to get ₱50.00 cashback (or pro-rata % for partial payments) + raffle entries!',
-                time: 'Today'
-              }
-            ]
-          };
-        }
+        map[id] = {
+          walletBalance: 10000.00,
+          rewardPoints: 500,
+          raffleEntries: 0,
+          autoDebitEnabled: false,
+          autoDebitFreq: 'semi',
+          rebates: [],
+          redeemedRewards: [],
+          notifications: [
+            {
+              type: 'info',
+              title: 'Welcome to VYBE by BPI',
+              body: 'No motorcycle loan is linked yet. Tap "+ Add Loan Number" and type your loan number to track it in VYBE and RLG.',
+              time: 'Today'
+            }
+          ]
+        };
         localStorage.setItem(VYBE_STATE_KEY, JSON.stringify(map));
       }
       if (!map[id].redeemedRewards) map[id].redeemedRewards = [];
@@ -1423,24 +1352,6 @@
       document.getElementById('confetti-canvas').innerHTML = '';
     }
 
-    function switchVybeAccount(id) {
-      localStorage.setItem(VYBE_PROFILE_KEY, id);
-      if (id === DECOY_PROFILE.id) {
-        const linked = getDecoyLinkedLoans();
-        if (linked.length) {
-          localStorage.setItem(ACTIVE_CUSTOMER_KEY, linked[0]);
-          localStorage.removeItem(RLG_DISCONNECTED_KEY);
-        } else {
-          localStorage.removeItem(ACTIVE_CUSTOMER_KEY);
-          localStorage.setItem(RLG_DISCONNECTED_KEY, 'true');
-        }
-      } else {
-        localStorage.setItem(ACTIVE_CUSTOMER_KEY, id);
-        localStorage.removeItem(RLG_DISCONNECTED_KEY);
-      }
-      renderVybeApp();
-    }
-
     function openVybeScreen(screen) {
       ['home', 'wallet', 'bpirewards', 'myrewards', 'profile', 'settings'].forEach(s => {
         document.getElementById('vybe-screen-' + s).classList.toggle('hidden', s !== screen);
@@ -1528,7 +1439,7 @@
       const fullCalc = calculateProRataReward(b, monthlyDue);
 
       document.getElementById('vpay-stage-badge').textContent = `${fullCalc.stage} • Full Monthly: ${fullCalc.shortLabel}`;
-      document.getElementById('vpay-cust-title').textContent = `${b.name} (${b.id})`;
+      document.getElementById('vpay-cust-title').textContent = `${ctx.displayName} (${b.id})`;
       document.getElementById('vpay-wallet-bal').textContent = php(vState.walletBalance);
 
       document.getElementById('vpay-daily-250-sub').textContent = d250Calc.shortLabel;
@@ -1797,22 +1708,6 @@
       const ctx = getCurrentVybeContext();
       const b = ctx.loan;
       const vState = getBorrowerVybeState(ctx.stateKey);
-      const decoyLinked = getDecoyLinkedLoans();
-
-      // Demo Switcher Dropdown (Decoy + RLG Borrowers)
-      const switcher = document.getElementById('vybe-cust-switcher');
-      const decoyLabel = decoyLinked.length
-        ? `${DECOY_PROFILE.name} (Decoy • ${decoyLinked[0]})`
-        : `${DECOY_PROFILE.name} (Decoy • No Loan)`;
-      switcher.innerHTML = [
-        `<option value="${DECOY_PROFILE.id}" ${ctx.isDecoy ? 'selected' : ''} class="text-black">${decoyLabel}</option>`,
-        ...list.map(item => {
-          const statusTag = item.daysLate > 0 ? `${item.daysLate}d Late` : 'Current';
-          return `
-            <option value="${item.id}" ${!ctx.isDecoy && item.id === b.id ? 'selected' : ''} class="text-black">${item.name} (${statusTag})</option>
-          `;
-        })
-      ].join('');
 
       // Wallet & Rewards Summary
       document.getElementById('home-wallet-bal').textContent = Number(vState.walletBalance).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -2004,7 +1899,7 @@
     }
 
     window.addEventListener('storage', (e) => {
-      if ([STORAGE_KEY, LOGS_KEY, ACTIVE_CUSTOMER_KEY, RLG_DISCONNECTED_KEY, VYBE_PROFILE_KEY, DECOY_LINKED_LOANS_KEY, VYBE_STATE_KEY].includes(e.key)) {
+      if ([STORAGE_KEY, LOGS_KEY, ACTIVE_CUSTOMER_KEY, RLG_DISCONNECTED_KEY, DECOY_LINKED_LOANS_KEY, VYBE_STATE_KEY].includes(e.key)) {
         renderVybeApp();
       }
     });
