@@ -36,8 +36,9 @@
       margin: 0 auto;
       background: #F8F9FA;
       position: relative;
-      padding-bottom: 92px;
+      padding-bottom: 104px;
       box-shadow: 0 25px 60px rgba(0,0,0,0.55);
+      overflow-y: auto;
     }
     .vybe-card {
       background: #FFFFFF;
@@ -70,7 +71,7 @@
       <span id="toast-msg" class="leading-snug">Updated</span>
     </div>
 
-    <!-- TOP DEMO CONTROLS BAR -->
+    <!-- TOP RLG CONTROLS BAR -->
     <div class="bg-[#1D1E20] text-white px-4 py-2 border-b border-slate-700 flex items-center justify-between gap-2">
       <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">RLG Sync Controls</span>
       <div class="flex items-center gap-1.5">
@@ -148,22 +149,19 @@
         </div>
       </section>
 
-      <!-- NO LOAN LINKED EMPTY STATE (FOR DECOY / DISCONNECTED PROFILE) -->
+      <!-- NO LOAN LINKED INFO CARD (CONNECT VIA PROFILE ONLY) -->
       <section id="home-no-loan-section" class="px-4 mt-4">
-        <div class="vybe-card p-5 border-2 border-dashed border-slate-300 text-center space-y-3">
-          <div class="w-12 h-12 rounded-2xl bg-rose-50 text-[#E31C25] mx-auto flex items-center justify-center text-xl font-extrabold">
+        <div class="vybe-card p-4 border border-slate-200 flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-2xl bg-rose-50 text-[#E31C25] shrink-0 flex items-center justify-center text-lg font-extrabold">
             &#127949;
           </div>
-          <div class="space-y-1">
-            <span class="px-2 py-0.5 rounded-full bg-slate-100 text-[#6C757D] text-[10px] font-extrabold uppercase tracking-wider">No Loan Connected</span>
-            <h2 class="text-sm font-extrabold text-[#1D1E20]">Track Your BPI Motorcycle Loan</h2>
-            <p class="text-[11px] text-[#6C757D] leading-relaxed">
-              Type in your BPI Loan Account Number to link your motorcycle loan, view balances, sync with RLG, and earn RE-VYBE cashback.
+          <div class="flex-1 min-w-0 space-y-0.5">
+            <span class="px-2 py-0.5 rounded-full bg-slate-100 text-[#6C757D] text-[9.5px] font-extrabold uppercase tracking-wider">No Loan Connected</span>
+            <h2 class="text-xs font-extrabold text-[#1D1E20]">No Active Motorcycle Loan</h2>
+            <p class="text-[11px] text-[#6C757D] leading-snug">
+              Go to your <strong class="text-[#1D1E20]">Profile</strong> (top-left icon) to link your BPI Loan Account Number.
             </p>
           </div>
-          <button type="button" onclick="openAddLoanModal()" class="w-full py-3 rounded-full bg-[#E31C25] hover:bg-red-700 text-white text-xs font-extrabold shadow-md">
-            + Add Loan Number
-          </button>
         </div>
       </section>
 
@@ -176,12 +174,7 @@
                 <span id="home-stage-pill" class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-extrabold">PROTECT: ₱50 + 1 Raffle Entry</span>
                 <span id="home-autodebit-pill" class="px-2 py-0.5 rounded-full bg-slate-100 text-[#6C757D] text-[10px] font-bold">Auto-Debit OFF</span>
               </div>
-              <div class="flex items-center gap-2 mt-1.5">
-                <h2 class="text-sm font-extrabold text-[#1D1E20]">BPI Motorcycle Loan</h2>
-                <button type="button" onclick="openAddLoanModal()" class="px-2 py-0.5 rounded-full bg-rose-50 hover:bg-rose-100 text-[#E31C25] border border-rose-200 text-[10px] font-extrabold">
-                  + Add Loans
-                </button>
-              </div>
+              <h2 class="text-sm font-extrabold text-[#1D1E20] mt-1.5">BPI Motorcycle Loan</h2>
               <p id="home-loan-unit" class="text-[11px] text-[#6C757D]">LN-2026-9001 &bull; Yamaha NMAX 155 ABS</p>
             </div>
             <div class="text-right">
@@ -312,10 +305,6 @@
           <button type="button" onclick="openLoanPayModal()" class="flex flex-col items-center gap-1.5">
             <div class="w-10 h-10 rounded-xl bg-[#E31C25] text-white flex items-center justify-center font-extrabold text-sm shadow">₱</div>
             <span class="text-[11px] font-extrabold text-[#E31C25] leading-tight">Pay Bills<br/>&amp; Loan</span>
-          </button>
-          <button type="button" onclick="openAddLoanModal()" class="flex flex-col items-center gap-1.5">
-            <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center font-extrabold text-sm">+</div>
-            <span class="text-[11px] font-extrabold text-amber-800 leading-tight">Add<br/>Loan</span>
           </button>
         </div>
       </div>
@@ -469,26 +458,26 @@
     </div>
 
     <!-- =============================================================== -->
-    <!-- SCREEN 4: PROFILE                                               -->
+    <!-- SCREEN 4: PROFILE (SCROLLABLE, FULL AVATAR VISIBLE)             -->
     <!-- =============================================================== -->
-    <div id="vybe-screen-profile" class="hidden pb-6">
-      <div class="bg-[#E31C25] text-white px-5 pt-4 pb-16 relative">
+    <div id="vybe-screen-profile" class="hidden pb-10">
+      <div class="bg-[#E31C25] text-white px-5 pt-4 pb-6">
         <div class="flex items-center justify-between">
           <button type="button" onclick="openVybeScreen('home')" class="text-white font-extrabold text-xl">&lsaquo;</button>
           <h1 class="text-base font-extrabold">Profile</h1>
           <span class="w-5"></span>
         </div>
-      </div>
 
-      <div class="px-5 -mt-12 space-y-4">
-        <div class="vybe-card p-4 text-center max-w-[250px] mx-auto space-y-1">
-          <div class="w-14 h-14 rounded-full bg-[#1D1E20] text-white mx-auto flex items-center justify-center text-xl font-extrabold">
+        <div class="mt-4 flex flex-col items-center text-center">
+          <div class="w-16 h-16 rounded-full bg-[#1D1E20] text-white border-4 border-white/25 shadow-lg flex items-center justify-center text-2xl font-extrabold">
             &#128100;
           </div>
-          <p id="profile-full-name" class="text-sm font-extrabold uppercase text-[#1D1E20] pt-1">MIGUEL SANTOS</p>
-          <p id="profile-loan-id" class="text-xs font-bold text-[#6C757D]">No Loan Linked &bull; Makati City</p>
+          <p id="profile-full-name" class="text-base font-extrabold uppercase tracking-wide text-white mt-2.5">MIGUEL SANTOS</p>
+          <p id="profile-loan-id" class="text-xs font-semibold text-rose-100 mt-0.5">DECOY-001 &bull; No Loan Linked &bull; Makati City</p>
         </div>
+      </div>
 
+      <div class="px-5 pt-4 space-y-4">
         <div class="px-4 pt-1 flex items-center justify-between text-[11px] font-bold">
           <div class="flex flex-col items-center gap-1 text-[#E31C25]">
             <span class="w-5 h-5 rounded-full border-2 border-[#E31C25] flex items-center justify-center text-[10px]">&#10003;</span>
@@ -506,22 +495,29 @@
           </div>
         </div>
 
+        <!-- CONNECT LOAN CARD (ONLY PLACE TO ADD LOAN) -->
+        <div class="vybe-card p-4 border-l-4 border-[#E31C25] space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#E31C25]">BPI Motorcycle Loan Connection</span>
+              <h2 id="profile-loan-card-title" class="text-xs font-extrabold text-[#1D1E20] mt-0.5">No Motorcycle Loan Linked</h2>
+              <p id="profile-loan-card-sub" class="text-[11px] text-[#6C757D]">Type your BPI loan number to track &amp; reflect in RLG.</p>
+            </div>
+          </div>
+          <button type="button" onclick="openAddLoanModal()" class="w-full py-2.5 rounded-full bg-[#E31C25] hover:bg-red-700 text-white text-xs font-extrabold shadow-sm">
+            + Add / Link Loan Number
+          </button>
+        </div>
+
         <div class="vybe-card divide-y divide-slate-100">
           <div class="p-3.5 flex items-center justify-between">
             <span class="text-xs font-extrabold text-[#1D1E20]">Referral Code : <strong id="profile-ref-code">MIG0001VYB</strong></span>
             <span class="text-[#E31C25] text-xs font-bold">Copy</span>
           </div>
-          <button type="button" onclick="openAddLoanModal()" class="w-full p-3.5 flex items-center justify-between text-left hover:bg-slate-50">
-            <div>
-              <span class="text-xs font-extrabold text-[#1D1E20] block">+ Add / Link Loan Number</span>
-              <span class="text-[10px] text-emerald-700 font-bold">Type your BPI Motorcycle Loan number to track &amp; sync with RLG</span>
-            </div>
-            <span class="text-[#E31C25] font-extrabold text-sm">&rsaquo;</span>
-          </button>
           <button type="button" onclick="disconnectRlgProfile()" class="w-full p-3.5 flex items-center justify-between text-left hover:bg-rose-50/60">
             <div>
               <span class="text-xs font-extrabold text-[#E31C25] block">Disconnect Profile from RLG</span>
-              <span class="text-[10px] text-[#6C757D] font-bold">Unlink current loan &amp; switch to decoy profile</span>
+              <span class="text-[10px] text-[#6C757D] font-bold">Unlink current loan &amp; revert to decoy profile</span>
             </div>
             <span class="text-[#E31C25] font-extrabold text-sm">&rsaquo;</span>
           </button>
@@ -975,13 +971,28 @@
     const VYBE_STATE_KEY = 'bpi_vybe_wallet_state_v3';
     const FULL_MONTHLY_CASHBACK_CAP = 50;
 
-    const DECOY_PROFILE = {
+    const DECOY_BORROWER_RECORD = {
       id: 'DECOY-001',
       name: 'Miguel Santos',
-      location: 'Makati City'
+      clientType: 'Individual',
+      unit: 'No Loan Linked',
+      dealer: 'Unassigned',
+      location: 'Makati',
+      srp: 0,
+      dpPct: 0,
+      totalLoan: 0,
+      semiDue: 0,
+      outstanding: 0,
+      daysLate: 0,
+      isAL: false,
+      isDecoy: true,
+      currentStreakMonths: 0,
+      inRetainPhase: false,
+      goodMonthsTotal: 0
     };
 
     const STANDARD_BORROWERS_SEED = [
+      { ...DECOY_BORROWER_RECORD },
       { id: 'LN-2026-9001', name: 'Carlo Mendoza', clientType: 'Individual', unit: 'Yamaha NMAX 155 ABS', dealer: 'Motortrade', location: 'Makati', srp: 151900, dpPct: 20, totalLoan: 145920, semiDue: 3040, outstanding: 108810, daysLate: 0, isAL: false, currentStreakMonths: 2, inRetainPhase: false, goodMonthsTotal: 5 },
       { id: 'LN-2026-9002', name: 'Bianca Reyes', clientType: 'Individual', unit: 'Honda PCX 160 ABS', dealer: 'Wheeltek', location: 'Quezon City', srp: 149900, dpPct: 20, totalLoan: 144000, semiDue: 3000, outstanding: 126000, daysLate: 22, isAL: false, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 2 },
       { id: 'LN-2026-9003', name: 'Jerome Villanueva', clientType: 'Individual', unit: 'Yamaha Aerox 155 S', dealer: 'Sumisho Motor', location: 'Makati', srp: 145000, dpPct: 15, totalLoan: 147840, semiDue: 3080, outstanding: 73920, daysLate: 45, isAL: true, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 4 },
@@ -1011,15 +1022,19 @@
 
     function getCurrentVybeContext() {
       const borrowers = getSharedBorrowers();
+      const decoy = borrowers.find(b => b.id === DECOY_BORROWER_RECORD.id) || DECOY_BORROWER_RECORD;
       const decoyLinked = getDecoyLinkedLoans();
       const activeLoanId = decoyLinked[0] || null;
-      const loan = activeLoanId ? borrowers.find(b => b.id === activeLoanId) || null : null;
+      const loan = activeLoanId && activeLoanId !== DECOY_BORROWER_RECORD.id
+        ? borrowers.find(b => b.id === activeLoanId) || null
+        : null;
 
       return {
-        displayName: DECOY_PROFILE.name,
-        displayLocation: loan ? loan.location : DECOY_PROFILE.location,
+        displayName: decoy.name,
+        displayLocation: loan ? loan.location : decoy.location,
+        decoyId: decoy.id,
         loan,
-        stateKey: DECOY_PROFILE.id
+        stateKey: decoy.id
       };
     }
 
@@ -1088,6 +1103,12 @@
         return;
       }
 
+      if (rawVal === DECOY_BORROWER_RECORD.id) {
+        err.textContent = 'Please enter an active BPI Motorcycle Loan Account Number.';
+        err.classList.remove('hidden');
+        return;
+      }
+
       const borrowers = getSharedBorrowers();
       const matched = borrowers.find(b => b.id.toUpperCase() === rawVal);
       if (!matched) {
@@ -1100,14 +1121,14 @@
       linked.unshift(matched.id);
       saveDecoyLinkedLoans(linked);
 
-      const vState = getBorrowerVybeState(DECOY_PROFILE.id);
+      const vState = getBorrowerVybeState(DECOY_BORROWER_RECORD.id);
       vState.notifications.unshift({
         type: 'success',
         title: `Loan ${matched.id} Linked & Synced with RLG`,
         body: `${matched.unit} (${matched.id}) is now connected to your VYBE profile and active in RLG.`,
         time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       });
-      saveBorrowerVybeState(DECOY_PROFILE.id, vState);
+      saveBorrowerVybeState(DECOY_BORROWER_RECORD.id, vState);
 
       // Reflect active loan selection in RLG (dashboard.html)
       localStorage.setItem(ACTIVE_CUSTOMER_KEY, matched.id);
@@ -1115,24 +1136,24 @@
 
       closeAddLoanModal();
       showToast(`Loan ${matched.id} (${matched.unit}) linked & synced to RLG!`);
-      renderVybeApp();
+      openVybeScreen('home');
     }
 
     function disconnectRlgProfile() {
       saveDecoyLinkedLoans([]);
-      localStorage.removeItem(ACTIVE_CUSTOMER_KEY);
+      localStorage.setItem(ACTIVE_CUSTOMER_KEY, DECOY_BORROWER_RECORD.id);
       localStorage.setItem(RLG_DISCONNECTED_KEY, 'true');
 
-      const vState = getBorrowerVybeState(DECOY_PROFILE.id);
+      const vState = getBorrowerVybeState(DECOY_BORROWER_RECORD.id);
       vState.notifications.unshift({
         type: 'info',
         title: 'Disconnected from RLG Profile',
-        body: 'Your loan has been unlinked and RLG is disconnected. Tap "+ Add Loan Number" anytime to track a loan.',
+        body: 'Your loan has been unlinked and RLG is set to the decoy profile. Go to Profile to link a loan number anytime.',
         time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       });
-      saveBorrowerVybeState(DECOY_PROFILE.id, vState);
+      saveBorrowerVybeState(DECOY_BORROWER_RECORD.id, vState);
 
-      showToast('RLG profile disconnected. Returned to decoy profile without a loan.');
+      showToast('RLG profile disconnected. Reverted to Miguel Santos decoy profile.');
       openVybeScreen('home');
     }
 
@@ -1158,13 +1179,18 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify(STANDARD_BORROWERS_SEED));
         return STANDARD_BORROWERS_SEED;
       }
-      const parsed = JSON.parse(raw);
-      return parsed.map(b => ({
+      let parsed = JSON.parse(raw).map(b => ({
         currentStreakMonths: b.daysLate === 0 ? 2 : 0,
         inRetainPhase: false,
         goodMonthsTotal: b.daysLate === 0 ? 5 : 2,
         ...b
       }));
+      // Ensure decoy profile is always part of the single shared RLG dataset
+      if (!parsed.some(b => b.id === DECOY_BORROWER_RECORD.id)) {
+        parsed = [{ ...DECOY_BORROWER_RECORD }, ...parsed];
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+      }
+      return parsed;
     }
 
     function saveSharedBorrowers(list) {
@@ -1194,7 +1220,7 @@
             {
               type: 'info',
               title: 'Welcome to VYBE by BPI',
-              body: 'No motorcycle loan is linked yet. Tap "+ Add Loan Number" and type your loan number to track it in VYBE and RLG.',
+              body: 'No motorcycle loan is linked yet. Go to your Profile to enter your loan number and track it in VYBE and RLG.',
               time: 'Today'
             }
           ]
@@ -1366,6 +1392,7 @@
         ? 'flex-1 flex flex-col items-center gap-1 text-[#E31C25] font-extrabold text-[10.5px]'
         : 'flex-1 flex flex-col items-center gap-1 text-[#6C757D] font-bold text-[10.5px]';
 
+      window.scrollTo({ top: 0, behavior: 'instant' });
       renderVybeApp();
     }
 
@@ -1424,7 +1451,8 @@
     function openLoanPayModal() {
       const ctx = getCurrentVybeContext();
       if (!ctx.loan) {
-        openAddLoanModal();
+        showToast('Please connect your loan number in Profile first.', true);
+        openVybeScreen('profile');
         return;
       }
       const b = ctx.loan;
@@ -1618,7 +1646,7 @@
     function runScheduledDueDateCheck() {
       const ctx = getCurrentVybeContext();
       if (!ctx.loan) {
-        showToast('Link a loan number first before simulating a due date.', true);
+        showToast('Link a loan number in Profile first before simulating a due date.', true);
         return;
       }
       const b = ctx.loan;
@@ -1709,6 +1737,11 @@
       const b = ctx.loan;
       const vState = getBorrowerVybeState(ctx.stateKey);
 
+      // Keep ACTIVE_CUSTOMER_KEY defaulted to decoy if nothing is linked yet
+      if (!b && !localStorage.getItem(ACTIVE_CUSTOMER_KEY)) {
+        localStorage.setItem(ACTIVE_CUSTOMER_KEY, DECOY_BORROWER_RECORD.id);
+      }
+
       // Wallet & Rewards Summary
       document.getElementById('home-wallet-bal').textContent = Number(vState.walletBalance).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       document.getElementById('wallet-detail-bal').textContent = Number(vState.walletBalance).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -1716,7 +1749,7 @@
       document.getElementById('rewards-big-pts').textContent = Number(vState.rewardPoints).toLocaleString('en-PH');
       document.getElementById('notif-badge').textContent = vState.notifications.length;
 
-      // Toggle Loan Card vs Empty State
+      // Toggle Loan Card vs Info Notice on Home
       const noLoanSec = document.getElementById('home-no-loan-section');
       const loanSec = document.getElementById('home-loan-section');
       const journeySec = document.getElementById('home-journey-section');
@@ -1819,10 +1852,16 @@
       document.getElementById('profile-full-name').textContent = ctx.displayName.toUpperCase();
       document.getElementById('profile-loan-id').textContent = b
         ? `${b.id} • ${ctx.displayLocation}`
-        : `No Loan Linked • ${ctx.displayLocation}`;
+        : `${ctx.decoyId} • No Loan Linked • ${ctx.displayLocation}`;
+      document.getElementById('profile-loan-card-title').textContent = b
+        ? `${b.id} • ${b.unit}`
+        : 'No Motorcycle Loan Linked';
+      document.getElementById('profile-loan-card-sub').textContent = b
+        ? `Outstanding: ${php(b.outstanding)} • Synced with RLG`
+        : 'Type your BPI loan number to track & reflect in RLG.';
       document.getElementById('profile-ref-code').textContent = `${ctx.displayName.slice(0, 3).toUpperCase()}${b ? b.id.slice(-4) : '0001'}VYB`;
       document.getElementById('profile-autodebit-sub').textContent = !b
-        ? 'Link a loan first to configure auto-debit'
+        ? 'Link a loan above first to configure auto-debit'
         : (vState.autoDebitEnabled
           ? `Active (${vState.autoDebitFreq.toUpperCase()}) • ${previewStageRewardForPayment(b).shortLabel}`
           : 'Off • Tap to set up automatic wallet debit');
