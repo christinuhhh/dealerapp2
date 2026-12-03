@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BPI RLG Collections &amp; Recovery Command Center</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { background: #F4F6F7; color: #1D292A; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; margin: 0; }
+  </style>
+</head>
+<body class="antialiased pb-10">
+  <!-- Toast -->
+  <div id="toast" class="fixed top-4 right-4 z-50 hidden bg-[#1D292A] text-white text-xs font-semibold px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2">
+    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+    <span id="toast-msg">Updated</span>
+  </div>
+
+  <!-- Top Bar & Demo Switcher -->
+  <header class="bg-[#1D292A] text-white px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">BPI Retail Loans Group (RLG)</span>
+      <h1 class="text-base font-extrabold">Motorcycle Loan Collections &amp; Recovery Workbench</h1>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <button type="button" onclick="simulateBatchAging()" class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 text-xs font-bold">+30 DPD Batch Aging</button>
+      <button type="button" onclick="resetBalancedPortfolio()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold">Reset Portfolio</button>
+      <div class="h-4 w-px bg-slate-600 mx-1"></div>
+      <a href="dealer.html" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-xs font-bold">Dealer</a>
+      <a href="customer.html" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-xs font-bold">BPI App</a>
+      <a href="vybe.html" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-xs font-bold">VYBE</a>
+      <a href="dashboard.html" class="px-2.5 py-1 rounded bg-[#C8102E] text-xs font-bold">RLG</a>
+    </div>
+  </header>
+
+  <main class="max-w-[1440px] mx-auto px-6 pt-5 space-y-5">
+    <!-- KPI Row -->
+    <section class="grid grid-cols-2 md:grid-cols-6 gap-3">
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 md:col-span-2">
+        <span class="text-[11px] font-bold text-[#5F6D6E]">Filtered Portfolio Balance</span>
+        <strong id="kpi-total-bal" class="text-xl font-extrabold block mt-1">PHP 0.00</strong>
+        <span id="kpi-acct-count" class="text-[11px] font-semibold text-[#0E7C7B]">0 of 0 Accounts</span>
+      </div>
+      <div class="bg-white rounded-2xl p-4 shadow-sm border-l-4 border-emerald-500">
+        <span class="text-[11px] font-bold text-[#5F6D6E]">Current (0 DPD)</span>
+        <strong id="kpi-current-count" class="text-2xl font-extrabold text-emerald-700 block mt-1">0</strong>
+      </div>
+      <div class="bg-white rounded-2xl p-4 shadow-sm border-l-4 border-amber-400">
+        <span class="text-[11px] font-bold text-[#5F6D6E]">1–60 DPD (H.O.)</span>
+        <strong id="kpi-tier1-count" class="text-2xl font-extrabold text-amber-700 block mt-1">0</strong>
+      </div>
+      <div class="bg-white rounded-2xl p-4 shadow-sm border-l-4 border-orange-500">
+        <span class="text-[11px] font-bold text-[#5F6D6E]">61–90 DPD (FDL)</span>
+        <strong id="kpi-tier2-count" class="text-2xl font-extrabold text-orange-700 block mt-1">0</strong>
+      </div>
+      <div class="bg-white rounded-2xl p-4 shadow-sm border-l-4 border-[#C8102E]">
+        <span class="text-[11px] font-bold text-[#5F6D6E]">91–120+ NPL</span>
+        <strong id="kpi-tier3-count" class="text-2xl font-extrabold text-[#C8102E] block mt-1">0</strong>
+      </div>
+    </section>
+
+    <!-- Filters Bar -->
+    <section class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 grid grid-cols-2 md:grid-cols-8 gap-2">
+      <input id="search-borrower" type="text" oninput="renderDashboard()" placeholder="Search borrower, Loan ID, unit..." class="md:col-span-2 rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold" />
+      <select id="filter-pastdue" onchange="renderDashboard()" class="rounded-xl border border-slate-300 bg-[#F4F6F7] px-2.5 py-2 text-xs font-bold">
+        <option value="ALL">Status: All</option>
+        <option value="PASTDUE">Past Due Only</option>
+        <option value="CURRENT">Current Only</option>
+      </select>
+      <select id="filter-tier" onchange="renderDashboard()" class="rounded-xl border border-slate-300 bg-[#F4F6F7] px-2.5 py-2 text-xs font-bold">
+        <option value="ALL">DPD Tier: All</option>
+        <option value="Current">Current</option>
+        <option value="1-60">1–60 DPD</option>
+        <option value="61-90">61–90 DPD (FDL)</option>
+        <option value="91-120">91–120+ NPL</option>
+      </select>
+      <select id="filter-location" onchange="renderDashboard()" class="rounded-xl border border-slate-300 bg-[#F4F6F7] px-2.5 py-2 text-xs font-bold">
+        <option value="ALL">Location: All</option>
+      </select>
+      <select id="filter-client-type" onchange="renderDashboard()" class="rounded-xl border border-slate-300 bg-[#F4F6F7] px-2.5 py-2 text-xs font-bold">
+        <option value="ALL">Client: All</option>
+        <option value="Individual">Individual</option>
+        <option value="Corporate">Corporate</option>
+      </select>
+      <select id="filter-al" onchange="renderDashboard()" class="rounded-xl border border-slate-300 bg-[#F4F6F7] px-2.5 py-2 text-xs font-bold">
+        <option value="ALL">AL: All</option>
+        <option value="AL_ONLY">AL Endorsed</option>
+        <option value="NO_AL">Non-AL</option>
+      </select>
+      <select id="filter-dealer" onchange="renderDashboard()" class="rounded-xl border border-slate-300 bg-[#F4F6F7] px-2.5 py-2 text-xs font-bold">
+        <option value="ALL">Dealer: All</option>
+      </select>
+    </section>
+
+    <!-- Charts Row -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#5F6D6E]">Exposure by Delinquency Stage</h3>
+        <div id="chart-dpd-columns"></div>
+      </div>
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
+        <div class="flex items-center justify-between mb-1">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#5F6D6E]">Portfolio Health</h3>
+          <span id="chart-health-badge" class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[10px] font-extrabold">0% Current</span>
+        </div>
+        <div id="chart-donut-health"></div>
+      </div>
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-2">
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#5F6D6E]">Top Branch Exposure</h3>
+        <div id="chart-locations-stacked" class="space-y-2"></div>
+      </div>
+    </section>
+
+<!-- Main Workbench Grid -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <!-- Left Column: Collections Queue (Table fills 100% of the card down to the bottom border) -->
+      <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden flex flex-col lg:h-[860px]">
+        <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between shrink-0">
+          <h2 class="text-sm font-extrabold">Collections Queue</h2>
+          <span id="queue-badge" class="text-xs font-bold text-[#0E7C7B]">0 of 0</span>
+        </div>
+        <div class="overflow-x-auto overflow-y-auto flex-1 min-h-0">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-[#F4F6F7] text-[10px] font-extrabold uppercase text-[#5F6D6E] sticky top-0 z-10">
+              <tr>
+                <th class="py-2.5 px-4">Borrower &amp; Unit</th>
+                <th class="py-2.5 px-3">Stage &amp; Handler</th>
+                <th class="py-2.5 px-3">Next Action Item</th>
+                <th class="py-2.5 px-3">Latest Action</th>
+                <th class="py-2.5 px-4 text-right">Open</th>
+              </tr>
+            </thead>
+            <tbody id="borrower-table-body" class="divide-y divide-slate-100 text-xs"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Right Column: Selected Account Workbench + Feeds (No extra white gap) -->
+      <div class="lg:col-span-5 flex flex-col gap-4 lg:h-[860px]">
+        <div id="selected-account-workbench" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-3 shrink-0"></div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 flex-1 min-h-0">
+          <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200/80 flex flex-col min-h-0">
+            <h3 class="text-xs font-extrabold uppercase text-[#5F6D6E] mb-2 shrink-0">Portfolio Actions Feed</h3>
+            <div id="portfolio-actions-feed" class="space-y-2 text-xs flex-1 overflow-y-auto min-h-0"></div>
+          </div>
+          <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200/80 flex flex-col min-h-0">
+            <h3 class="text-xs font-extrabold uppercase text-[#5F6D6E] mb-2 shrink-0">Synced Payments Feed</h3>
+            <div id="portfolio-payments-feed" class="space-y-2 text-xs flex-1 overflow-y-auto min-h-0"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PASTE YOUR dashboard_2.html <script> BLOCK RIGHT HERE BEFORE </body> -->
+
+<script>
+    const STORAGE_KEY = 'bpi_rlg_shared_borrowers_v3';
+    const LOGS_KEY = 'bpi_rlg_shared_payments_v3';
+    const ACTIONS_KEY = 'bpi_rlg_collections_actions_v1';
+    const ACTIVE_CUSTOMER_KEY = 'bpi_rlg_active_customer_id_v3';
+
+    const DEFAULT_BORROWERS = [
+      { id: 'LN-2026-9001', name: 'Carlo Mendoza', clientType: 'Individual', unit: 'Yamaha NMAX 155 ABS', dealer: 'Motortrade', location: 'Makati', srp: 151900, dpPct: 20, totalLoan: 145920, semiDue: 3040, outstanding: 108810, daysLate: 0, isAL: false },
+      { id: 'LN-2026-9002', name: 'Bianca Reyes', clientType: 'Individual', unit: 'Honda PCX 160 ABS', dealer: 'Wheeltek', location: 'Quezon City', srp: 149900, dpPct: 20, totalLoan: 144000, semiDue: 3000, outstanding: 126000, daysLate: 38, isAL: false },
+      { id: 'LN-2026-9003', name: 'Jerome Villanueva', clientType: 'Individual', unit: 'Yamaha Aerox 155 S', dealer: 'Sumisho Motor', location: 'Makati', srp: 145000, dpPct: 15, totalLoan: 147840, semiDue: 3080, outstanding: 135520, daysLate: 74, isAL: true },
+      { id: 'LN-2026-9004', name: 'Apex Courier Logistics Inc.', clientType: 'Corporate', unit: 'Honda Click 160 (Fleet Unit)', dealer: 'Desmark', location: 'Cebu', srp: 122900, dpPct: 20, totalLoan: 118080, semiDue: 2460, outstanding: 110700, daysLate: 104, isAL: true },
+      { id: 'LN-2026-9005', name: 'Rafael Domingo', clientType: 'Individual', unit: 'Suzuki Burgman Street EX', dealer: 'Motortrade', location: 'Quezon City', srp: 92400, dpPct: 20, totalLoan: 88704, semiDue: 1848, outstanding: 66528, daysLate: 0, isAL: false },
+      { id: 'LN-2026-9006', name: 'Marisol Pangilinan', clientType: 'Individual', unit: 'Yamaha Mio Gravis', dealer: 'Wheeltek', location: 'Cebu', srp: 84900, dpPct: 20, totalLoan: 81504, semiDue: 1698, outstanding: 64524, daysLate: 24, isAL: false },
+      { id: 'LN-2026-9007', name: 'Dante Pascual', clientType: 'Individual', unit: 'Honda ADV 160', dealer: 'Desmark', location: 'Makati', srp: 166900, dpPct: 20, totalLoan: 160224, semiDue: 3338, outstanding: 120168, daysLate: 0, isAL: false },
+      { id: 'LN-2026-9008', name: 'Katrina Bautista', clientType: 'Individual', unit: 'Yamaha Sniper 155R', dealer: 'Motortrade', location: 'Cebu', srp: 125900, dpPct: 20, totalLoan: 120864, semiDue: 2518, outstanding: 90648, daysLate: 0, isAL: false },
+      { id: 'LN-2026-9009', name: 'Metro Express Riders Corp.', clientType: 'Corporate', unit: 'Honda Winner X 150', dealer: 'Sumisho Motor', location: 'Makati', srp: 131900, dpPct: 25, totalLoan: 118704, semiDue: 2473, outstanding: 89028, daysLate: 0, isAL: false },
+      { id: 'LN-2026-9010', name: 'Paolo Evangelista', clientType: 'Individual', unit: 'Suzuki Raider R150 FI', dealer: 'Wheeltek', location: 'Quezon City', srp: 119900, dpPct: 20, totalLoan: 115104, semiDue: 2398, outstanding: 81532, daysLate: 0, isAL: false },
+      { id: 'LN-2026-9011', name: 'Clarissa Soriano', clientType: 'Individual', unit: 'Yamaha Mio Fazzio', dealer: 'Desmark', location: 'Cebu', srp: 93900, dpPct: 20, totalLoan: 90144, semiDue: 1878, outstanding: 63852, daysLate: 0, isAL: false },
+      { id: 'LN-2026-9012', name: 'Noel Magbanua', clientType: 'Individual', unit: 'Honda Click 125 Special Ed.', dealer: 'Motortrade', location: 'Quezon City', srp: 83900, dpPct: 20, totalLoan: 80544, semiDue: 1678, outstanding: 53696, daysLate: 0, isAL: false }
+    ];
+    
+
+    function getSharedBorrowers() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_BORROWERS));
+        return DEFAULT_BORROWERS;
+      }
+      return JSON.parse(raw);
+    }
+
+    function saveSharedBorrowers(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function resetBalancedPortfolio() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_BORROWERS));
+      localStorage.setItem(ACTIVE_CUSTOMER_KEY, DEFAULT_BORROWERS[0].id);
+      resetAllFilters();
+      showToast('Restored balanced portfolio (8 Current / 4 Past Due)');
+    }
+
+    function getSharedLogs() {
+      return JSON.parse(localStorage.getItem(LOGS_KEY) || '[]');
+    }
+
+    function getActionsStore() {
+      const raw = localStorage.getItem(ACTIONS_KEY);
+      if (!raw) {
+        const seed = {
+          completedChecklist: {
+            'LN-2026-9002::t1-1': true,
+            'LN-2026-9003::t2-1': true,
+            'LN-2026-9003::t2-2': true,
+            'LN-2026-9004::t3-1': true
+          },
+          customActionItems: {},
+          actionsTakenLog: [
+            {
+              id: 'ACT-1004',
+              borrowerId: 'LN-2026-9004',
+              borrowerName: 'Apex Courier Logistics Inc.',
+              actionType: 'Foreclosure Endorsement',
+              notes: 'Endorsed NPL account (104 DPD) to Cebu Legal for Extrajudicial Foreclosure & Certificate of Sale annotation (1.5-Yr Corporate redemption).',
+              officer: 'RLG Legal Officer',
+              time: '09:40 AM'
+            },
+            {
+              id: 'ACT-1003',
+              borrowerId: 'LN-2026-9003',
+              borrowerName: 'Jerome Villanueva',
+              actionType: 'FDL Served & AL Field Visit',
+              notes: 'Final Demand Letter (FDL) served at Makati address; Auto-Locate (AL) field specialist dispatched.',
+              officer: 'Makati Branch Recovery',
+              time: '10:15 AM'
+            },
+            {
+              id: 'ACT-1002',
+              borrowerId: 'LN-2026-9002',
+              borrowerName: 'Bianca Reyes',
+              actionType: 'Outbound Call & VYBE Rebate Offer',
+              notes: 'Contacted borrower via phone; advised ₱200 cashback + 5 raffle entries in VYBE upon curing 38 DPD balance.',
+              officer: 'H.O. Collections Desk',
+              time: '11:05 AM'
+            }
+          ]
+        };
+        localStorage.setItem(ACTIONS_KEY, JSON.stringify(seed));
+        return seed;
+      }
+      return JSON.parse(raw);
+    }
+
+    function saveActionsStore(store) {
+      localStorage.setItem(ACTIONS_KEY, JSON.stringify(store));
+    }
+
+    const php = (n) => 'PHP ' + Number(n).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const phpCompact = (n) => '₱' + (Number(n) >= 1000 ? (Number(n) / 1000).toFixed(0) + 'k' : Number(n).toFixed(0));
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 3200);
+    }
+
+    function resetAllFilters() {
+      document.getElementById('search-borrower').value = '';
+      document.getElementById('filter-pastdue').value = 'ALL';
+      document.getElementById('filter-tier').value = 'ALL';
+      document.getElementById('filter-location').value = 'ALL';
+      document.getElementById('filter-client-type').value = 'ALL';
+      document.getElementById('filter-al').value = 'ALL';
+      document.getElementById('filter-dealer').value = 'ALL';
+      renderDashboard();
+    }
+
+    function classifyAccount(b) {
+      const redemptionYears = b.clientType === 'Corporate' ? '1.5 Years' : '1 Year';
+      if (b.daysLate <= 0) {
+        return {
+          tierKey: 'Current',
+          tierLabel: '0 DPD • Current',
+          isPastDue: false,
+          badgeClass: 'bg-emerald-100 text-emerald-800',
+          handler: `${b.dealer} (Servicing)`,
+          defaultActionItems: [
+            { id: 't0-1', priority: 'Routine', title: 'Send pre-due SMS & VYBE ₱50 cashback reminder', owner: 'Automated Billing' },
+            { id: 't0-2', priority: 'Retention', title: 'Verify VYBE auto-debit enrollment status', owner: 'Digital Channels' }
+          ],
+          quickActions: ['Pre-Due SMS Sent', 'VYBE Auto-Debit Verified']
+        };
+      }
+      if (b.daysLate <= 60) {
+        return {
+          tierKey: '1-60',
+          tierLabel: `${b.daysLate} DPD • Past Due`,
+          isPastDue: true,
+          badgeClass: 'bg-amber-100 text-amber-800',
+          handler: '℅ H.O. Collections',
+          defaultActionItems: [
+            { id: 't1-1', priority: 'High', title: 'Execute Day-15/30 outbound collection call & SMS blast', owner: 'H.O. Collections' },
+            { id: 't1-2', priority: 'High', title: 'Secure documented Promise-to-Pay (PTP) date & amount', owner: 'H.O. Collections' },
+            { id: 't1-3', priority: 'Incentive', title: 'Offer VYBE 30-DPD Recovery Reward (₱200 + 5 raffles)', owner: 'H.O. Collections' }
+          ],
+          quickActions: ['Outbound Call & SMS', 'Promise-to-Pay (PTP) Secured', 'VYBE Recovery Offer Sent']
+        };
+      }
+      if (b.daysLate <= 90) {
+        return {
+          tierKey: '61-90',
+          tierLabel: `${b.daysLate} DPD • FDL`,
+          isPastDue: true,
+          badgeClass: 'bg-orange-100 text-orange-800',
+          handler: `${b.location} Branch`,
+          defaultActionItems: [
+            { id: 't2-1', priority: 'Urgent', title: `Return account to ${b.location} & issue Final Demand Letter (FDL)`, owner: `${b.location} Recovery` },
+            { id: 't2-2', priority: 'Urgent', title: 'Endorse for Auto-Locate (AL) field visit & collateral inspection', owner: 'Field Recovery Unit' },
+            { id: 't2-3', priority: 'Compliance', title: 'Track 5-day FDL cure deadline prior to NPL tagging', owner: `${b.location} Recovery` }
+          ],
+          quickActions: ['Final Demand Letter (FDL) Served', 'AL Field Visit Completed', 'Voluntary Surrender Negotiated']
+        };
+      }
+      return {
+        tierKey: '91-120',
+        tierLabel: `${b.daysLate} DPD • NPL`,
+        isPastDue: true,
+        badgeClass: 'bg-rose-100 text-rose-800',
+        handler: `${b.location} Legal`,
+        defaultActionItems: [
+          { id: 't3-1', priority: 'Critical', title: 'Tag account as Non-Performing Loan (NPL) & endorse to Legal', owner: `${b.location} Legal` },
+          { id: 't3-2', priority: 'Critical', title: 'File Replevin / Extrajudicial Chattel Mortgage Foreclosure', owner: 'External / RLG Legal' },
+          { id: 't3-3', priority: 'Statutory', title: `Annotate Certificate of Sale (${redemptionYears} redemption — Act 3135 / RA 8791)`, owner: 'RLG Asset Recovery' }
+        ],
+        quickActions: ['NPL Legal Endorsement Filed', 'Replevin / Foreclosure Initiated', 'Certificate of Sale Annotated']
+      };
+    }
+
+    function getBorrowerAllActionItems(b) {
+      const meta = classifyAccount(b);
+      const store = getActionsStore();
+      const custom = store.customActionItems[b.id] || [];
+      return [...meta.defaultActionItems, ...custom];
+    }
+
+    function toggleActionItem(borrowerId, itemId) {
+      const store = getActionsStore();
+      const key = `${borrowerId}::${itemId}`;
+      const nextState = !store.completedChecklist[key];
+      store.completedChecklist[key] = nextState;
+
+      if (nextState) {
+        const list = getSharedBorrowers();
+        const b = list.find(x => x.id === borrowerId);
+        const item = getBorrowerAllActionItems(b).find(i => i.id === itemId);
+        if (b && item) {
+          store.actionsTakenLog.unshift({
+            id: 'ACT-' + Math.floor(1000 + Math.random() * 8999),
+            borrowerId: b.id,
+            borrowerName: b.name,
+            actionType: 'Action Item Completed',
+            notes: item.title,
+            officer: item.owner || 'RLG Collector',
+            time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+          });
+        }
+      }
+
+      saveActionsStore(store);
+      showToast(nextState ? 'Action item completed & logged to Actions Taken' : 'Action item reopened');
+      renderDashboard();
+    }
+
+    function addCustomActionItem(borrowerId) {
+      const input = document.getElementById('new-action-item-input');
+      const ownerSelect = document.getElementById('new-action-item-owner');
+      const title = input.value.trim();
+      if (!title) return;
+
+      const store = getActionsStore();
+      if (!store.customActionItems[borrowerId]) store.customActionItems[borrowerId] = [];
+      store.customActionItems[borrowerId].push({
+        id: 'cust-' + Date.now(),
+        priority: 'Assigned',
+        title,
+        owner: ownerSelect.value
+      });
+      saveActionsStore(store);
+
+      input.value = '';
+      showToast('Added new action item');
+      renderDashboard();
+    }
+
+    function logQuickActionTaken(borrowerId, presetType = null) {
+      const list = getSharedBorrowers();
+      const b = list.find(x => x.id === borrowerId);
+      if (!b) return;
+
+      const typeEl = document.getElementById('action-taken-type');
+      const notesEl = document.getElementById('action-taken-notes');
+      const actionType = presetType || typeEl.value;
+      const notes = presetType
+        ? `${presetType} executed for ${b.id} (${b.unit}) under ${classifyAccount(b).handler}.`
+        : (notesEl.value.trim() || `${actionType} logged for ${b.id}.`);
+
+      const store = getActionsStore();
+      store.actionsTakenLog.unshift({
+        id: 'ACT-' + Math.floor(1000 + Math.random() * 8999),
+        borrowerId: b.id,
+        borrowerName: b.name,
+        actionType,
+        notes,
+        officer: classifyAccount(b).handler,
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      });
+      saveActionsStore(store);
+
+      if (notesEl) notesEl.value = '';
+      showToast(`Logged action taken: ${actionType}`);
+      renderDashboard();
+    }
+
+    function simulateBatchAging() {
+      const list = getSharedBorrowers();
+      list.forEach(b => {
+        if (b.outstanding > 0) b.daysLate += 30;
+      });
+      saveSharedBorrowers(list);
+      showToast('Aged active portfolio by +30 DPD');
+      renderDashboard();
+    }
+
+    function selectBorrower(id) {
+      localStorage.setItem(ACTIVE_CUSTOMER_KEY, id);
+      renderDashboard();
+    }
+
+    function syncDynamicFilterOptions(list) {
+      const locSel = document.getElementById('filter-location');
+      const curLoc = locSel.value;
+      const locations = [...new Set(list.map(b => b.location).filter(Boolean))].sort();
+      locSel.innerHTML = `<option value="ALL">Location: All</option>` +
+        locations.map(l => `<option value="${l}">${l}</option>`).join('');
+      if (locations.includes(curLoc)) locSel.value = curLoc;
+
+      const dealerSel = document.getElementById('filter-dealer');
+      const curDealer = dealerSel.value;
+      const dealers = [...new Set(list.map(b => b.dealer).filter(Boolean))].sort();
+      dealerSel.innerHTML = `<option value="ALL">Dealer: All Partners</option>` +
+        dealers.map(d => `<option value="${d}">${d}</option>`).join('');
+      if (dealers.includes(curDealer)) dealerSel.value = curDealer;
+    }
+
+    function renderFilterCharts(filtered) {
+      const totalBal = filtered.reduce((sum, b) => sum + Number(b.outstanding || 0), 0);
+
+      const stages = [
+        { key: 'Current', short: 'Current', barBg: 'bg-emerald-500', textCol: 'text-emerald-700', bal: 0, count: 0 },
+        { key: '1-60', short: '1–60 DPD', barBg: 'bg-amber-400', textCol: 'text-amber-700', bal: 0, count: 0 },
+        { key: '61-90', short: '61–90', barBg: 'bg-orange-500', textCol: 'text-orange-700', bal: 0, count: 0 },
+        { key: '91-120', short: '91–120+', barBg: 'bg-[#C8102E]', textCol: 'text-[#C8102E]', bal: 0, count: 0 }
+      ];
+
+      let pastDueBal = 0, pastDueCount = 0, currentBal = 0, currentCount = 0;
+      const locMap = {};
+
+      filtered.forEach(b => {
+        const meta = classifyAccount(b);
+        const bal = Number(b.outstanding || 0);
+        const st = stages.find(s => s.key === meta.tierKey);
+        if (st) { st.bal += bal; st.count += 1; }
+        if (!locMap[b.location]) locMap[b.location] = { currentBal: 0, pastDueBal: 0, count: 0 };
+        locMap[b.location].count += 1;
+
+        if (meta.isPastDue) {
+          pastDueBal += bal; pastDueCount += 1; locMap[b.location].pastDueBal += bal;
+        } else {
+          currentBal += bal; currentCount += 1; locMap[b.location].currentBal += bal;
+        }
+      });
+
+      const maxStageBal = Math.max(1, ...stages.map(s => s.bal));
+      document.getElementById('chart-dpd-columns').innerHTML = `
+        <div class="relative pt-2">
+          <div class="h-28 flex items-end justify-between gap-3 px-2 border-b border-slate-200 relative">
+            <div class="absolute inset-x-0 top-0 border-t border-dashed border-slate-200 pointer-events-none"></div>
+            <div class="absolute inset-x-0 top-1/2 border-t border-dashed border-slate-200 pointer-events-none"></div>
+            ${stages.map(s => {
+              const heightPct = s.bal > 0 ? Math.max(12, Math.round((s.bal / maxStageBal) * 100)) : 4;
+              return `
+                <div class="flex-1 flex flex-col items-center justify-end h-full z-10">
+                  <span class="text-[10px] font-extrabold text-[#1D292A] mb-1">${phpCompact(s.bal)}</span>
+                  <div class="w-full max-w-[44px] rounded-t-lg ${s.bal > 0 ? s.barBg : 'bg-slate-200'} transition-all duration-300" style="height: ${heightPct}%"></div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+          <div class="flex items-start justify-between gap-3 px-2 pt-1.5 text-center">
+            ${stages.map(s => `
+              <div class="flex-1">
+                <span class="block text-[10px] font-extrabold text-[#1D292A]">${s.short}</span>
+                <span class="block text-[9px] font-bold ${s.textCol}">${s.count} acct(s)</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      const currentPct = totalBal > 0 ? Math.round((currentBal / totalBal) * 100) : 0;
+      const pastDuePct = totalBal > 0 ? 100 - currentPct : 0;
+      const healthBadge = document.getElementById('chart-health-badge');
+      if (pastDuePct <= 35 && totalBal > 0) {
+        healthBadge.textContent = `${currentPct}% Current`;
+        healthBadge.className = 'px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[10px] font-extrabold';
+      } else {
+        healthBadge.textContent = `${pastDuePct}% Past Due`;
+        healthBadge.className = 'px-2 py-0.5 rounded bg-rose-50 text-[#C8102E] text-[10px] font-extrabold';
+      }
+
+      const radius = 36;
+      const circumference = 2 * Math.PI * radius;
+      const currentStroke = (currentPct / 100) * circumference;
+      const pastDueStroke = (pastDuePct / 100) * circumference;
+
+      document.getElementById('chart-donut-health').innerHTML = `
+        <div class="flex items-center gap-3.5 pt-1">
+          <div class="relative w-24 h-24 shrink-0 flex items-center justify-center">
+            <svg class="w-24 h-24 -rotate-90" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="${radius}" fill="none" stroke="#F1F5F9" stroke-width="13" />
+              <circle cx="50" cy="50" r="${radius}" fill="none" stroke="#10B981" stroke-width="13" stroke-dasharray="${currentStroke} ${circumference}" stroke-dashoffset="0" />
+              <circle cx="50" cy="50" r="${radius}" fill="none" stroke="#C8102E" stroke-width="13" stroke-dasharray="${pastDueStroke} ${circumference}" stroke-dashoffset="${-currentStroke}" />
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+              <strong class="text-xs font-extrabold text-[#1D292A] leading-none">${currentPct}%</strong>
+              <span class="text-[9px] font-bold text-emerald-700 mt-0.5">Current</span>
+            </div>
+          </div>
+
+          <div class="flex-1 space-y-1.5 text-xs">
+            <div class="p-2 rounded-xl bg-emerald-50/70 border border-emerald-200 flex items-center justify-between">
+              <div>
+                <span class="text-[10px] font-extrabold text-emerald-900 block">Current (0 DPD)</span>
+                <span class="text-[10px] text-emerald-800">${currentCount} account(s)</span>
+              </div>
+              <strong class="text-xs font-extrabold text-emerald-900">${phpCompact(currentBal)}</strong>
+            </div>
+
+            <div class="p-2 rounded-xl bg-rose-50/70 border border-rose-200 flex items-center justify-between">
+              <div>
+                <span class="text-[10px] font-extrabold text-rose-950 block">Past Due (&gt;0 DPD)</span>
+                <span class="text-[10px] text-rose-900">${pastDueCount} account(s) &bull; ${pastDuePct}%</span>
+              </div>
+              <strong class="text-xs font-extrabold text-[#C8102E]">${phpCompact(pastDueBal)}</strong>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const locEntries = Object.entries(locMap).sort((a, b) => (b[1].currentBal + b[1].pastDueBal) - (a[1].currentBal + a[1].pastDueBal));
+      const maxLocTotal = Math.max(1, ...locEntries.map(([, v]) => v.currentBal + v.pastDueBal));
+      document.getElementById('chart-locations-stacked').innerHTML = locEntries.slice(0, 5).map(([locName, info]) => {
+        const locTotal = info.currentBal + info.pastDueBal;
+        const barWidthPct = locTotal > 0 ? Math.max(8, Math.round((locTotal / maxLocTotal) * 100)) : 0;
+        const curShare = locTotal > 0 ? Math.round((info.currentBal / locTotal) * 100) : 0;
+        const pdShare = locTotal > 0 ? 100 - curShare : 0;
+        return `
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="font-extrabold text-[#1D292A]">${locName} <span class="text-[#5F6D6E] font-semibold">(${info.count})</span></span>
+              <span class="font-extrabold text-[#1D292A]">${phpCompact(locTotal)} <span class="text-[10px] font-bold text-[#5F6D6E]">(${pdShare}% PD)</span></span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
+              <div class="h-full flex rounded-full overflow-hidden transition-all duration-300" style="width: ${barWidthPct}%">
+                <div class="h-full bg-emerald-500" style="width: ${curShare}%"></div>
+                <div class="h-full bg-[#C8102E]" style="width: ${pdShare}%"></div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderDashboard() {
+      const list = getSharedBorrowers();
+      if (!list.length) return;
+
+      syncDynamicFilterOptions(list);
+
+      const store = getActionsStore();
+      const query = (document.getElementById('search-borrower').value || '').trim().toLowerCase();
+      const pastDueFilter = document.getElementById('filter-pastdue').value;
+      const tierFilter = document.getElementById('filter-tier').value;
+      const locationFilter = document.getElementById('filter-location').value;
+      const clientTypeFilter = document.getElementById('filter-client-type').value;
+      const alFilter = document.getElementById('filter-al').value;
+      const dealerFilter = document.getElementById('filter-dealer').value;
+
+      const filtered = list.filter(b => {
+        const meta = classifyAccount(b);
+        const matchesPastDue =
+          pastDueFilter === 'ALL' ||
+          (pastDueFilter === 'PASTDUE' && meta.isPastDue) ||
+          (pastDueFilter === 'CURRENT' && !meta.isPastDue);
+        const matchesTier = tierFilter === 'ALL' || meta.tierKey === tierFilter;
+        const matchesLocation = locationFilter === 'ALL' || b.location === locationFilter;
+        const matchesClientType = clientTypeFilter === 'ALL' || (b.clientType || 'Individual') === clientTypeFilter;
+        const matchesAL =
+          alFilter === 'ALL' ||
+          (alFilter === 'AL_ONLY' && !!b.isAL) ||
+          (alFilter === 'NO_AL' && !b.isAL);
+        const matchesDealer = dealerFilter === 'ALL' || b.dealer === dealerFilter;
+        const matchesSearch = !query || [b.id, b.name, b.unit, b.dealer, b.location, b.clientType]
+          .some(field => String(field || '').toLowerCase().includes(query));
+
+        return matchesPastDue && matchesTier && matchesLocation && matchesClientType && matchesAL && matchesDealer && matchesSearch;
+      });
+
+      let selectedBorrowerId = localStorage.getItem(ACTIVE_CUSTOMER_KEY);
+      if (filtered.length > 0) {
+        if (!selectedBorrowerId || !filtered.some(b => b.id === selectedBorrowerId)) {
+          selectedBorrowerId = filtered[0].id;
+        }
+      } else {
+        selectedBorrowerId = null;
+      }
+
+      let totalBal = 0, curCount = 0, t1 = 0, t2 = 0, t3 = 0;
+      filtered.forEach(b => {
+        totalBal += Number(b.outstanding || 0);
+        const meta = classifyAccount(b);
+        if (meta.tierKey === 'Current') curCount++;
+        else if (meta.tierKey === '1-60') t1++;
+        else if (meta.tierKey === '61-90') t2++;
+        else if (meta.tierKey === '91-120') t3++;
+      });
+
+      document.getElementById('kpi-total-bal').textContent = php(totalBal);
+      document.getElementById('kpi-acct-count').textContent = `${filtered.length} of ${list.length} Accounts`;
+      document.getElementById('kpi-current-count').textContent = curCount;
+      document.getElementById('kpi-tier1-count').textContent = t1;
+      document.getElementById('kpi-tier2-count').textContent = t2;
+      document.getElementById('kpi-tier3-count').textContent = t3;
+
+      renderFilterCharts(filtered);
+      document.getElementById('queue-badge').textContent = `${filtered.length} of ${list.length}`;
+
+      const tbody = document.getElementById('borrower-table-body');
+      tbody.innerHTML = filtered.length
+        ? filtered.map(b => {
+            const meta = classifyAccount(b);
+            const items = getBorrowerAllActionItems(b);
+            const nextPending = items.find(it => !store.completedChecklist[`${b.id}::${it.id}`]);
+            const latestLog = store.actionsTakenLog.find(l => l.borrowerId === b.id);
+            const isSelected = b.id === selectedBorrowerId;
+
+            return `
+              <tr id="row-${b.id}" onclick="selectBorrower('${b.id}')" class="cursor-pointer transition-colors ${isSelected ? 'bg-rose-50/85' : 'hover:bg-slate-50'}">
+                <td class="py-2.5 px-4">
+                  <div class="flex items-center gap-1.5">
+                    <span class="font-extrabold text-[#1D292A]">${b.name}</span>
+                    ${b.isAL ? `<span class="px-1.5 py-0.2 rounded bg-purple-100 text-purple-800 text-[9px] font-extrabold">AL</span>` : ''}
+                  </div>
+                  <div class="text-[10px] text-[#5F6D6E] font-mono">${b.id} &bull; ${php(b.outstanding)}</div>
+                  <div class="text-[10px] text-[#5F6D6E]">${b.unit} &bull; ${b.location}</div>
+                </td>
+                <td class="py-2.5 px-3">
+                  <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-extrabold ${meta.badgeClass}">${meta.tierLabel}</span>
+                  <span class="block text-[10px] text-[#5F6D6E] mt-0.5">${meta.handler}</span>
+                </td>
+                <td class="py-2.5 px-3 max-w-[175px]">
+                  ${nextPending
+                    ? `<span class="text-[11px] font-bold text-[#1D292A] line-clamp-2">${nextPending.title}</span>`
+                    : `<span class="text-[11px] font-extrabold text-emerald-700">&#10003; All stage items done</span>`}
+                </td>
+                <td class="py-2.5 px-3 max-w-[160px]">
+                  ${latestLog
+                    ? `<span class="block text-[11px] font-extrabold text-[#0E7C7B] truncate">${latestLog.actionType}</span>
+                       <span class="block text-[10px] text-[#5F6D6E]">${latestLog.time}</span>`
+                    : `<span class="text-[11px] text-[#5F6D6E]">None yet</span>`}
+                </td>
+                <td class="py-2.5 px-4 text-right">
+                  <button type="button" class="px-2.5 py-1 rounded-lg ${isSelected ? 'bg-[#C8102E] text-white' : 'bg-slate-100 text-[#1D292A]'} text-[10px] font-extrabold">
+                    ${isSelected ? 'Viewing' : 'Open'}
+                  </button>
+                </td>
+              </tr>
+            `;
+          }).join('')
+        : `
+          <tr>
+            <td colspan="5" class="py-12 text-center text-xs text-[#5F6D6E] space-y-2">
+              <p class="font-bold text-[#1D292A]">No borrowers match the selected filters.</p>
+              <button type="button" onclick="resetAllFilters()" class="px-3 py-1.5 rounded-lg bg-[#0E7C7B] text-white text-[11px] font-extrabold">
+                Clear All Filters
+              </button>
+            </td>
+          </tr>
+        `;
+
+      const workbenchEl = document.getElementById('selected-account-workbench');
+      if (!filtered.length || !selectedBorrowerId) {
+        workbenchEl.innerHTML = `
+          <div class="py-12 text-center space-y-2">
+            <p class="text-sm font-extrabold text-[#1D292A]">No Client Selected</p>
+            <p class="text-xs text-[#5F6D6E] max-w-xs mx-auto">Adjust your search or filters on the left to load matching borrower details.</p>
+            <button type="button" onclick="resetAllFilters()" class="px-4 py-2 rounded-xl bg-[#C8102E] text-white text-xs font-extrabold">
+              Reset Filters
+            </button>
+          </div>
+        `;
+      } else {
+        const sb = filtered.find(b => b.id === selectedBorrowerId) || filtered[0];
+        const sMeta = classifyAccount(sb);
+        const sItems = getBorrowerAllActionItems(sb);
+        const sLogs = store.actionsTakenLog.filter(l => l.borrowerId === sb.id);
+        const redemptionYears = sb.clientType === 'Corporate' ? '1.5 Years' : '1 Year';
+
+        workbenchEl.innerHTML = `
+          <div class="flex items-start justify-between gap-2 pb-2.5 border-b border-slate-100">
+            <div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${sMeta.badgeClass}">${sMeta.tierLabel}</span>
+                <span class="text-[11px] font-mono font-bold text-[#5F6D6E]">${sb.id}</span>
+                ${sb.isAL ? `<span class="px-1.5 py-0.5 rounded bg-purple-100 text-purple-800 text-[9px] font-extrabold">AL Endorsed</span>` : ''}
+                <span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[9px] font-extrabold">Synced Active</span>
+              </div>
+              <h2 class="text-base font-extrabold text-[#1D292A] mt-1">${sb.name}</h2>
+              <p class="text-[11px] text-[#5F6D6E]">${sb.unit} &bull; ${sb.location} &bull; ${sb.dealer}</p>
+              <p class="text-[10px] font-bold text-[#0E7C7B] mt-0.5">${sb.clientType || 'Individual'} (${redemptionYears} Redemption)</p>
+            </div>
+            <div class="text-right">
+              <span class="text-[10px] text-[#5F6D6E] block">Outstanding</span>
+              <strong class="text-sm font-extrabold text-[#C8102E]">${php(sb.outstanding)}</strong>
+              <span class="text-[10px] text-[#5F6D6E] block mt-0.5">Semi-Mo: ${php(sb.semiDue)}</span>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#1D292A]">Action Items (Next Steps)</h3>
+              <span class="text-[10px] font-bold text-[#0E7C7B]">${sMeta.handler}</span>
+            </div>
+
+            <div class="space-y-1.5 max-h-36 overflow-y-auto pr-1">
+              ${sItems.map(item => {
+                const checked = !!store.completedChecklist[`${sb.id}::${item.id}`];
+                return `
+                  <label class="flex items-start gap-2 p-2 rounded-xl border ${checked ? 'bg-emerald-50/50 border-emerald-200' : 'bg-[#F4F6F7] border-slate-200'} cursor-pointer">
+                    <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleActionItem('${sb.id}', '${item.id}')" class="mt-0.5 h-3.5 w-3.5 accent-[#0E7C7B] rounded cursor-pointer shrink-0" />
+                    <div class="flex-1 text-xs">
+                      <p class="font-bold leading-snug ${checked ? 'line-through text-[#5F6D6E]' : 'text-[#1D292A]'}">${item.title}</p>
+                      <div class="flex items-center gap-2 mt-0.5 text-[10px]">
+                        <span class="font-extrabold text-[#C8102E]">${item.priority}</span>
+                        <span class="text-[#5F6D6E]">&bull; ${item.owner}</span>
+                      </div>
+                    </div>
+                  </label>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="flex gap-1.5 pt-1">
+              <input id="new-action-item-input" type="text" placeholder="Add follow-up action item..." class="flex-1 rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-semibold text-[#1D292A]" />
+              <select id="new-action-item-owner" class="rounded-xl border border-slate-300 bg-[#F4F6F7] px-2 py-1.5 text-[11px] font-bold text-[#1D292A]">
+                <option value="H.O. Collections">H.O. Coll.</option>
+                <option value="${sb.location} Branch">${sb.location}</option>
+                <option value="Field AL Unit">Field AL</option>
+                <option value="RLG Legal">Legal</option>
+              </select>
+              <button type="button" onclick="addCustomActionItem('${sb.id}')" class="px-3 py-1.5 rounded-xl bg-[#1D292A] hover:bg-black text-white text-xs font-extrabold">
+                + Add
+              </button>
+            </div>
+          </div>
+
+          <div class="pt-2.5 border-t border-slate-100 space-y-1.5">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#1D292A]">Record Action Taken</h3>
+
+            <div class="flex flex-wrap gap-1.5">
+              ${sMeta.quickActions.map(qa => `
+                <button type="button" onclick="logQuickActionTaken('${sb.id}', '${qa}')" class="px-2 py-1 rounded-lg bg-teal-50 hover:bg-teal-100 border border-teal-200 text-[#0E7C7B] text-[10px] font-extrabold">
+                  + ${qa}
+                </button>
+              `).join('')}
+            </div>
+
+            <div class="space-y-1.5">
+              <select id="action-taken-type" class="w-full rounded-xl border border-slate-300 bg-[#F4F6F7] px-3 py-1.5 text-xs font-extrabold text-[#1D292A]">
+                <option value="Outbound Call / SMS Reminder">Outbound Call / SMS Reminder</option>
+                <option value="Promise-to-Pay (PTP) Secured">Promise-to-Pay (PTP) Secured</option>
+                <option value="VYBE Recovery Rebate Offered">VYBE Recovery Rebate Offered</option>
+                <option value="Final Demand Letter (FDL) Served">Final Demand Letter (FDL) Served</option>
+                <option value="Auto-Locate (AL) Field Visit">Auto-Locate (AL) Field Visit</option>
+                <option value="Replevin / Foreclosure Endorsed">Replevin / Foreclosure Endorsed</option>
+              </select>
+              <div class="flex gap-2">
+                <input id="action-taken-notes" type="text" placeholder="Collector remarks, PTP date, or FDL #..." class="flex-1 rounded-xl border border-slate-300 px-3 py-1.5 text-xs" />
+                <button type="button" onclick="logQuickActionTaken('${sb.id}')" class="px-3.5 py-1.5 rounded-xl bg-[#C8102E] hover:bg-red-800 text-white text-xs font-extrabold shrink-0">
+                  Log
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-2.5 border-t border-slate-100 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#1D292A]">Actions Taken History (${sLogs.length})</h3>
+              <span class="text-[10px] text-[#5F6D6E]">Audit Trail</span>
+            </div>
+            <div class="space-y-1.5 max-h-28 overflow-y-auto pr-1">
+              ${sLogs.length
+                ? sLogs.map(log => `
+                    <div class="p-2 rounded-xl bg-[#F4F6F7] border border-slate-200/80 text-xs space-y-0.5">
+                      <div class="flex items-center justify-between">
+                        <span class="font-extrabold text-[#0E7C7B]">${log.actionType}</span>
+                        <span class="text-[10px] font-bold text-[#5F6D6E]">${log.time}</span>
+                      </div>
+                      <p class="text-[11px] text-[#1D292A] leading-snug">${log.notes}</p>
+                    </div>
+                  `).join('')
+                : `<p class="text-xs text-[#5F6D6E] py-1">No actions recorded for this account yet.</p>`}
+            </div>
+          </div>
+        `;
+      }
+
+      const filteredIds = new Set(filtered.map(b => b.id));
+      const matchingActions = store.actionsTakenLog.filter(log => filteredIds.has(log.borrowerId));
+      document.getElementById('portfolio-actions-feed').innerHTML = matchingActions.length
+        ? matchingActions.slice(0, 8).map(log => `
+            <div onclick="selectBorrower('${log.borrowerId}')" class="p-2.5 rounded-xl bg-[#F4F6F7] hover:bg-slate-100 cursor-pointer space-y-0.5">
+              <div class="flex items-center justify-between">
+                <span class="font-extrabold text-[#1D292A]">${log.borrowerName} <span class="font-mono text-[10px] text-[#5F6D6E]">(${log.borrowerId})</span></span>
+                <span class="text-[10px] text-[#5F6D6E]">${log.time}</span>
+              </div>
+              <p class="text-[11px] font-bold text-[#0E7C7B]">${log.actionType}</p>
+              <p class="text-[11px] text-[#5F6D6E] line-clamp-2">${log.notes}</p>
+            </div>
+          `).join('')
+        : `<p class="text-xs text-[#5F6D6E]">No logged actions match the current filter set.</p>`;
+
+      const logs = getSharedLogs().filter(l => filteredIds.has(l.borrowerId));
+      document.getElementById('portfolio-payments-feed').innerHTML = logs.length
+        ? logs.slice(0, 8).map(l => `
+            <div onclick="selectBorrower('${l.borrowerId}')" class="p-2.5 rounded-xl bg-[#F4F6F7] hover:bg-slate-100 cursor-pointer flex items-center justify-between gap-2">
+              <div>
+                <p class="font-extrabold text-[#1D292A]">${l.buyer} <span class="font-mono text-[10px] text-[#5F6D6E]">(${l.borrowerId})</span></p>
+                <p class="text-[10px] text-[#5F6D6E]">${l.dealer} &bull; ${l.time}</p>
+              </div>
+              <strong class="text-xs font-extrabold text-emerald-700">+${php(l.amount)}</strong>
+            </div>
+          `).join('')
+        : `<p class="text-xs text-[#5F6D6E]">No recent payments match the current filter set.</p>`;
+    }
+
+    window.addEventListener('storage', (e) => {
+      if ([STORAGE_KEY, LOGS_KEY, ACTIONS_KEY, ACTIVE_CUSTOMER_KEY].includes(e.key)) {
+        renderDashboard();
+      }
+    });
+
+    window.addEventListener('focus', renderDashboard);
+
+    renderDashboard();
+  </script>
