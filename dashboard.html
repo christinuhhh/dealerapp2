@@ -29,8 +29,8 @@
       <button type="button" onclick="simulateBatchAging()" class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 text-xs font-bold">+30 DPD Batch Aging</button>
       <button type="button" onclick="resetBalancedPortfolio()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold">Reset Portfolio</button>
       <div class="h-4 w-px bg-slate-600 mx-1"></div>
-      <a href="vybe.html" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-xs font-bold">VYBE</a>
-      <a href="dashboard.html" class="px-2.5 py-1 rounded bg-[#C8102E] text-xs font-bold">RLG</a>
+      <a href="vybe_4.html" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-xs font-bold">VYBE</a>
+      <a href="dashboard_3.html" class="px-2.5 py-1 rounded bg-[#C8102E] text-xs font-bold">RLG</a>
     </div>
   </header>
 
@@ -112,9 +112,9 @@
       </div>
     </section>
 
-<!-- Main Workbench Grid -->
+    <!-- Main Workbench Grid -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-      <!-- Left Column: Collections Queue (Table fills 100% of the card down to the bottom border) -->
+      <!-- Left Column: Collections Queue -->
       <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden flex flex-col lg:h-[860px]">
         <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between shrink-0">
           <h2 class="text-sm font-extrabold">Collections Queue</h2>
@@ -136,7 +136,7 @@
         </div>
       </div>
 
-      <!-- Right Column: Selected Account Workbench + Feeds (No extra white gap) -->
+      <!-- Right Column: Selected Account Workbench + Feeds -->
       <div class="lg:col-span-5 flex flex-col gap-4 lg:h-[860px]">
         <div id="selected-account-workbench" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-3 shrink-0"></div>
 
@@ -154,54 +154,52 @@
     </section>
   </main>
 
-  <!-- PASTE YOUR dashboard_2.html <script> BLOCK RIGHT HERE BEFORE </body> -->
-
-<script>
+  <script>
     const STORAGE_KEY = 'bpi_rlg_shared_borrowers_v3';
     const LOGS_KEY = 'bpi_rlg_shared_payments_v3';
     const ACTIONS_KEY = 'bpi_rlg_collections_actions_v1';
     const ACTIVE_CUSTOMER_KEY = 'bpi_rlg_active_customer_id_v3';
-    
+
     const STANDARD_BORROWERS_SEED = [
-      // CURRENT / PROTECT & PROTECT+
-      { id: 'LN-2026-9001', name: 'Carlo Mendoza', clientType: 'Individual', unit: 'Yamaha NMAX 155 ABS', dealer: 'Motortrade', location: 'Makati', srp: 151900, dpPct: 20, totalLoan: 145920, semiDue: 3040, outstanding: 108810, daysLate: 0, isAL: false, currentStreakMonths: 2, inRetainPhase: false, goodMonthsTotal: 5 },
-      { id: 'LN-2026-9004', name: 'Dante Soriano', clientType: 'Individual', unit: 'Honda ADV 160', dealer: 'Motortrade', location: 'Pasig', srp: 166900, dpPct: 20, totalLoan: 160320, semiDue: 3340, outstanding: 93520, daysLate: 0, isAL: false, currentStreakMonths: 1, inRetainPhase: false, goodMonthsTotal: 7 },
-      { id: 'LN-2026-9006', name: 'Grace Santos', clientType: 'Individual', unit: 'Yamaha Mio Gravis', dealer: 'Sumisho Motor', location: 'Taguig', srp: 93900, dpPct: 20, totalLoan: 90240, semiDue: 1880, outstanding: 45120, daysLate: 0, isAL: false, currentStreakMonths: 2, inRetainPhase: true, goodMonthsTotal: 8 },
-      { id: 'LN-2026-9008', name: 'Paolo Gutierrez', clientType: 'Corporate', unit: 'Honda Click 160 (3 Units)', dealer: 'Wheeltek', location: 'Makati', srp: 368700, dpPct: 25, totalLoan: 332160, semiDue: 6920, outstanding: 166080, daysLate: 0, isAL: false, currentStreakMonths: 2, inRetainPhase: false, goodMonthsTotal: 10 },
-      { id: 'LN-2026-9009', name: 'Katrina Velasco', clientType: 'Individual', unit: 'Toyota Vios 1.3 XLE CVT', dealer: 'Toyota Makati', location: 'Makati', srp: 902000, dpPct: 20, totalLoan: 865920, semiDue: 7216, outstanding: 649440, daysLate: 0, isAL: true, currentStreakMonths: 3, inRetainPhase: false, goodMonthsTotal: 9 },
+      // CURRENT / PROTECT & PROTECT+ (5 Accounts)
+      { id: 'LN-2026-9001', name: 'Carlo Mendoza', clientType: 'Individual', unit: 'Honda BeAT Playful', dealer: 'Motortrade', location: 'Makati', srp: 72400, dpPct: 20, totalLoan: 69504, semiDue: 1448, outstanding: 52128, daysLate: 0, isAL: false, currentStreakMonths: 2, inRetainPhase: false, goodMonthsTotal: 5 },
+      { id: 'LN-2026-9004', name: 'Dante Soriano', clientType: 'Individual', unit: 'Honda Click 125i', dealer: 'Motortrade', location: 'Pasig', srp: 81900, dpPct: 20, totalLoan: 78624, semiDue: 1638, outstanding: 45864, daysLate: 0, isAL: false, currentStreakMonths: 1, inRetainPhase: false, goodMonthsTotal: 7 },
+      { id: 'LN-2026-9006', name: 'Grace Santos', clientType: 'Individual', unit: 'Yamaha Mio i 125', dealer: 'Sumisho Motor', location: 'Taguig', srp: 77900, dpPct: 20, totalLoan: 74784, semiDue: 1558, outstanding: 37392, daysLate: 0, isAL: false, currentStreakMonths: 2, inRetainPhase: true, goodMonthsTotal: 8 },
+      { id: 'LN-2026-9008', name: 'Paolo Gutierrez', clientType: 'Corporate', unit: 'Honda TMX125 Alpha (2 Units)', dealer: 'Wheeltek', location: 'Makati', srp: 113800, dpPct: 25, totalLoan: 102432, semiDue: 2134, outstanding: 51216, daysLate: 0, isAL: false, currentStreakMonths: 2, inRetainPhase: false, goodMonthsTotal: 10 },
+      { id: 'LN-2026-9009', name: 'Katrina Velasco', clientType: 'Individual', unit: 'Yamaha Mio Gravis', dealer: 'Motortrade', location: 'Makati', srp: 93900, dpPct: 20, totalLoan: 90144, semiDue: 1878, outstanding: 67608, daysLate: 0, isAL: false, currentStreakMonths: 3, inRetainPhase: false, goodMonthsTotal: 9 },
 
-      // EARLY DELINQUENCY (1–30 DPD / RECOVER)
-      { id: 'LN-2026-9002', name: 'Bianca Reyes', clientType: 'Individual', unit: 'Honda PCX 160 ABS', dealer: 'Wheeltek', location: 'Quezon City', srp: 149900, dpPct: 20, totalLoan: 144000, semiDue: 3000, outstanding: 126000, daysLate: 22, isAL: false, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 2 },
-      { id: 'LN-2026-9005', name: 'Patricia Lim', clientType: 'Individual', unit: 'Suzuki Burgman Street EX', dealer: 'Wheeltek', location: 'Cebu City', srp: 92400, dpPct: 15, totalLoan: 94080, semiDue: 1960, outstanding: 82320, daysLate: 12, isAL: false, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 1 },
-      { id: 'LN-2026-9010', name: 'Marco Antonio Cruz', clientType: 'Individual', unit: 'Mitsubishi Xpander GLS', dealer: 'Diamond Motor', location: 'Mandaluyong', srp: 1198000, dpPct: 20, totalLoan: 1150080, semiDue: 9584, outstanding: 977568, daysLate: 18, isAL: true, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 3 },
-      { id: 'LN-2026-9017', name: 'Angela Marie Tan', clientType: 'Individual', unit: 'Yamaha NMAX 155 ABS', dealer: 'Motortrade', location: 'Manila', srp: 151900, dpPct: 20, totalLoan: 145920, semiDue: 3040, outstanding: 133760, daysLate: 8, isAL: false, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 1 },
-      { id: 'LN-2026-9018', name: 'Ferdinand Ocampo', clientType: 'Individual', unit: 'Suzuki Ertiga Hybrid GL', dealer: 'Suzuki Auto Shaw', location: 'Mandaluyong', srp: 1128000, dpPct: 20, totalLoan: 1082880, semiDue: 9024, outstanding: 956544, daysLate: 15, isAL: true, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 2 },
-      { id: 'LN-2026-9019', name: 'Maricel Soriano-Diaz', clientType: 'Individual', unit: 'Honda Click 125i', dealer: 'Wheeltek', location: 'Laguna', srp: 81400, dpPct: 15, totalLoan: 83040, semiDue: 1730, outstanding: 72660, daysLate: 27, isAL: false, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 2 },
+      // EARLY DELINQUENCY (1–30 DPD / RECOVER — 7 Accounts)
+      { id: 'LN-2026-9002', name: 'Bianca Reyes', clientType: 'Individual', unit: 'Yamaha Mio Sporty', dealer: 'Wheeltek', location: 'Quezon City', srp: 73900, dpPct: 20, totalLoan: 70944, semiDue: 1478, outstanding: 62076, daysLate: 22, isAL: false, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 2 },
+      { id: 'LN-2026-9005', name: 'Patricia Lim', clientType: 'Individual', unit: 'Suzuki Skydrive Sport', dealer: 'Wheeltek', location: 'Cebu City', srp: 72900, dpPct: 15, totalLoan: 74352, semiDue: 1549, outstanding: 65058, daysLate: 12, isAL: false, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 1 },
+      { id: 'LN-2026-9010', name: 'Marco Antonio Cruz', clientType: 'Individual', unit: 'Honda Wave RSX', dealer: 'Motortrade', location: 'Mandaluyong', srp: 65900, dpPct: 20, totalLoan: 63264, semiDue: 1318, outstanding: 55356, daysLate: 18, isAL: false, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 3 },
+      { id: 'LN-2026-9017', name: 'Angela Marie Tan', clientType: 'Individual', unit: 'Honda NAVi', dealer: 'Motortrade', location: 'Manila', srp: 56900, dpPct: 20, totalLoan: 54624, semiDue: 1138, outstanding: 50072, daysLate: 8, isAL: false, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 1 },
+      { id: 'LN-2026-9018', name: 'Ferdinand Ocampo', clientType: 'Individual', unit: 'Suzuki Smash 115', dealer: 'Sumisho Motor', location: 'Mandaluyong', srp: 66900, dpPct: 20, totalLoan: 64224, semiDue: 1338, outstanding: 56196, daysLate: 15, isAL: false, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 2 },
+      { id: 'LN-2026-9019', name: 'Maricel Soriano-Diaz', clientType: 'Individual', unit: 'Honda Click 125i', dealer: 'Wheeltek', location: 'Laguna', srp: 81900, dpPct: 15, totalLoan: 83520, semiDue: 1740, outstanding: 73080, daysLate: 27, isAL: false, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 2 },
+      { id: 'LN-2026-9029', name: 'Dennis Evangelista', clientType: 'Individual', unit: 'Yamaha Sight 115', dealer: 'Sumisho Motor', location: 'Pasig', srp: 64900, dpPct: 15, totalLoan: 66192, semiDue: 1379, outstanding: 57918, daysLate: 19, isAL: false, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 1 },
 
-      // MID DELINQUENCY (31–90 DPD / RECOVER+)
-      { id: 'LN-2026-9003', name: 'Jerome Villanueva', clientType: 'Individual', unit: 'Yamaha Aerox 155 S', dealer: 'Sumisho Motor', location: 'Makati', srp: 145000, dpPct: 15, totalLoan: 147840, semiDue: 3080, outstanding: 73920, daysLate: 45, isAL: true, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 4 },
-      { id: 'LN-2026-9007', name: 'Ramon Bautista', clientType: 'Individual', unit: 'Kawasaki Dominar 400 UG', dealer: 'Motortrade', location: 'Davao City', srp: 208900, dpPct: 20, totalLoan: 200640, semiDue: 4180, outstanding: 167200, daysLate: 68, isAL: true, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 3 },
-      { id: 'LN-2026-9011', name: 'Clarissa Navarro', clientType: 'Individual', unit: 'Honda BR-V 1.5 S CVT', dealer: 'Honda Cars QC', location: 'Quezon City', srp: 1150000, dpPct: 20, totalLoan: 1104000, semiDue: 9200, outstanding: 993600, daysLate: 54, isAL: true, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 2 },
-      { id: 'LN-2026-9012', name: 'Eduardo Pascual', clientType: 'Corporate', unit: 'Yamaha YTX 125 (5 Units)', dealer: 'Motortrade', location: 'Caloocan', srp: 285000, dpPct: 20, totalLoan: 273600, semiDue: 5700, outstanding: 228000, daysLate: 79, isAL: false, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 1 },
-      { id: 'LN-2026-9020', name: 'Renato Magallanes', clientType: 'Individual', unit: 'Nissan Navara VE Calibre', dealer: 'Nissan Quezon Ave', location: 'Quezon City', srp: 1455000, dpPct: 20, totalLoan: 1396800, semiDue: 11640, outstanding: 1257120, daysLate: 38, isAL: true, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 2 },
-      { id: 'LN-2026-9021', name: 'Lourdes Evangelista', clientType: 'Individual', unit: 'Yamaha Mio Gear S', dealer: 'Sumisho Motor', location: 'Bulacan', srp: 84400, dpPct: 15, totalLoan: 85920, semiDue: 1790, outstanding: 75180, daysLate: 49, isAL: false, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 1 },
-      { id: 'LN-2026-9022', name: 'Gregorio Salcedo Jr.', clientType: 'Corporate', unit: 'Honda TMX Supremo (4 Units)', dealer: 'Motortrade', location: 'Batangas', srp: 315600, dpPct: 20, totalLoan: 302880, semiDue: 6310, outstanding: 252400, daysLate: 62, isAL: false, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 2 },
-      { id: 'LN-2026-9023', name: 'Camille Alonzo', clientType: 'Individual', unit: 'Ford Territory Titanium', dealer: 'Ford Global City', location: 'Taguig', srp: 1335000, dpPct: 20, totalLoan: 1281600, semiDue: 10680, outstanding: 1153440, daysLate: 84, isAL: true, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 1 },
+      // MID DELINQUENCY (31–90 DPD / RECOVER+ — 8 Accounts)
+      { id: 'LN-2026-9003', name: 'Jerome Villanueva', clientType: 'Individual', unit: 'Honda XRM125 DS', dealer: 'Sumisho Motor', location: 'Makati', srp: 71900, dpPct: 15, totalLoan: 73344, semiDue: 1528, outstanding: 36672, daysLate: 45, isAL: true, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 4 },
+      { id: 'LN-2026-9007', name: 'Ramon Bautista', clientType: 'Individual', unit: 'Honda Click 160', dealer: 'Motortrade', location: 'Davao City', srp: 116900, dpPct: 20, totalLoan: 112224, semiDue: 2338, outstanding: 93520, daysLate: 68, isAL: true, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 3 },
+      { id: 'LN-2026-9011', name: 'Clarissa Navarro', clientType: 'Individual', unit: 'Yamaha Mio Gear S', dealer: 'Wheeltek', location: 'Quezon City', srp: 84400, dpPct: 20, totalLoan: 81024, semiDue: 1688, outstanding: 72584, daysLate: 54, isAL: true, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 2 },
+      { id: 'LN-2026-9012', name: 'Eduardo Pascual', clientType: 'Corporate', unit: 'Yamaha YTX 125 (2 Units)', dealer: 'Motortrade', location: 'Caloocan', srp: 114000, dpPct: 20, totalLoan: 109440, semiDue: 2280, outstanding: 91200, daysLate: 79, isAL: false, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 1 },
+      { id: 'LN-2026-9020', name: 'Renato Magallanes', clientType: 'Individual', unit: 'Honda RS125 Fi', dealer: 'Motortrade', location: 'Quezon City', srp: 75900, dpPct: 20, totalLoan: 72864, semiDue: 1518, outstanding: 65274, daysLate: 38, isAL: true, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 2 },
+      { id: 'LN-2026-9021', name: 'Lourdes Evangelista', clientType: 'Individual', unit: 'Yamaha Mio Gear', dealer: 'Sumisho Motor', location: 'Bulacan', srp: 79400, dpPct: 15, totalLoan: 80976, semiDue: 1687, outstanding: 70854, daysLate: 49, isAL: false, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 1 },
+      { id: 'LN-2026-9022', name: 'Gregorio Salcedo Jr.', clientType: 'Corporate', unit: 'Honda TMX125 Alpha (2 Units)', dealer: 'Motortrade', location: 'Batangas', srp: 113800, dpPct: 20, totalLoan: 109248, semiDue: 2276, outstanding: 91040, daysLate: 62, isAL: false, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 2 },
+      { id: 'LN-2026-9023', name: 'Camille Alonzo', clientType: 'Individual', unit: 'Suzuki Burgman Street', dealer: 'Wheeltek', location: 'Taguig', srp: 83400, dpPct: 20, totalLoan: 80064, semiDue: 1668, outstanding: 71724, daysLate: 84, isAL: true, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 1 },
 
-      // SEVERE NPL (90+ DPD / NON-PERFORMING LOANS)
-      { id: 'LN-2026-9013', name: 'Victorino Morales', clientType: 'Individual', unit: 'Toyota Fortuner 2.4 G DSL', dealer: 'Toyota Pasig', location: 'Pasig', srp: 1875000, dpPct: 20, totalLoan: 1800000, semiDue: 15000, outstanding: 1650000, daysLate: 112, isAL: true, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 0 },
-      { id: 'LN-2026-9014', name: 'Rowena Magbanua', clientType: 'Individual', unit: 'Honda ADV 160', dealer: 'Wheeltek', location: 'Iloilo City', srp: 166900, dpPct: 15, totalLoan: 170160, semiDue: 3545, outstanding: 155980, daysLate: 134, isAL: false, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 0 },
-      { id: 'LN-2026-9015', name: 'Noel Pangilinan', clientType: 'Corporate', unit: 'Mitsubishi L300 FB (2 Units)', dealer: 'Diamond Motor', location: 'Pampanga', srp: 1996000, dpPct: 25, totalLoan: 1796400, semiDue: 14970, outstanding: 1616760, daysLate: 98, isAL: true, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 1 },
-      { id: 'LN-2026-9016', name: 'Sheryl Anne Dizon', clientType: 'Individual', unit: 'Yamaha Sniper 155 R', dealer: 'Sumisho Motor', location: 'Cavite', srp: 125900, dpPct: 15, totalLoan: 128400, semiDue: 2675, outstanding: 123050, daysLate: 165, isAL: false, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 0 },
-      { id: 'LN-2026-9024', name: 'Teodoro Villafuerte', clientType: 'Individual', unit: 'Toyota Hilux 2.4 G 4x2 AT', dealer: 'Toyota Bicutan', location: 'Parañaque', srp: 1384000, dpPct: 20, totalLoan: 1328640, semiDue: 11072, outstanding: 1217920, daysLate: 105, isAL: true, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 0 },
-      { id: 'LN-2026-9025', name: 'Jocelyn Macapagal', clientType: 'Individual', unit: 'Kawasaki Rouser NS160', dealer: 'Wheeltek', location: 'Bacolod', srp: 105000, dpPct: 15, totalLoan: 107040, semiDue: 2230, outstanding: 98120, daysLate: 121, isAL: false, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 0 },
-      { id: 'LN-2026-9026', name: 'Bernardo Tolentino', clientType: 'Corporate', unit: 'Isuzu Traviz L Utility Van (2 Units)', dealer: 'Isuzu Alabang', location: 'Muntinlupa', srp: 2440000, dpPct: 25, totalLoan: 2196000, semiDue: 18300, outstanding: 2049600, daysLate: 142, isAL: true, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 0 },
-      { id: 'LN-2026-9027', name: 'Rosalinda Quirino', clientType: 'Individual', unit: 'Honda PCX 160 ABS', dealer: 'Sumisho Motor', location: 'Cagayan de Oro', srp: 149900, dpPct: 15, totalLoan: 152640, semiDue: 3180, outstanding: 146280, daysLate: 158, isAL: false, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 0 },
-      { id: 'LN-2026-9028', name: 'Arnelito Pangandaman', clientType: 'Individual', unit: 'Mitsubishi Montero Sport GLX', dealer: 'Diamond Motor', location: 'Cebu City', srp: 1568000, dpPct: 20, totalLoan: 1505280, semiDue: 12544, outstanding: 1430016, daysLate: 189, isAL: true, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 0 }
+      // SEVERE NPL (90+ DPD / NON-PERFORMING LOANS — 8 Accounts)
+      { id: 'LN-2026-9013', name: 'Victorino Morales', clientType: 'Individual', unit: 'Honda Click 125i', dealer: 'Motortrade', location: 'Pasig', srp: 81900, dpPct: 20, totalLoan: 78624, semiDue: 1638, outstanding: 72072, daysLate: 112, isAL: true, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 0 },
+      { id: 'LN-2026-9014', name: 'Rowena Magbanua', clientType: 'Individual', unit: 'Honda BeAT Premium', dealer: 'Wheeltek', location: 'Iloilo City', srp: 74400, dpPct: 15, totalLoan: 75888, semiDue: 1581, outstanding: 69564, daysLate: 134, isAL: false, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 0 },
+      { id: 'LN-2026-9015', name: 'Noel Pangilinan', clientType: 'Corporate', unit: 'Kawasaki Barako II (2 Units)', dealer: 'Wheeltek', location: 'Pampanga', srp: 184000, dpPct: 25, totalLoan: 165600, semiDue: 3450, outstanding: 148350, daysLate: 98, isAL: true, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 1 },
+      { id: 'LN-2026-9016', name: 'Sheryl Anne Dizon', clientType: 'Individual', unit: 'Suzuki Avenis', dealer: 'Sumisho Motor', location: 'Cavite', srp: 80400, dpPct: 15, totalLoan: 82032, semiDue: 1709, outstanding: 78614, daysLate: 165, isAL: false, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 0 },
+      { id: 'LN-2026-9024', name: 'Teodoro Villafuerte', clientType: 'Individual', unit: 'Honda Wave RSX Drum', dealer: 'Motortrade', location: 'Parañaque', srp: 62900, dpPct: 20, totalLoan: 60384, semiDue: 1258, outstanding: 55352, daysLate: 105, isAL: true, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 0 },
+      { id: 'LN-2026-9025', name: 'Jocelyn Macapagal', clientType: 'Individual', unit: 'Yamaha Mio Soul i125', dealer: 'Wheeltek', location: 'Bacolod', srp: 79900, dpPct: 15, totalLoan: 81504, semiDue: 1698, outstanding: 74712, daysLate: 121, isAL: false, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 0 },
+      { id: 'LN-2026-9026', name: 'Bernardo Tolentino', clientType: 'Corporate', unit: 'Honda TMX Supremo (2 Units)', dealer: 'Motortrade', location: 'Muntinlupa', srp: 157800, dpPct: 25, totalLoan: 142032, semiDue: 2959, outstanding: 130196, daysLate: 142, isAL: true, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 0 },
+      { id: 'LN-2026-9027', name: 'Rosalinda Quirino', clientType: 'Individual', unit: 'Honda XRM125 DSX', dealer: 'Sumisho Motor', location: 'Cagayan de Oro', srp: 75400, dpPct: 15, totalLoan: 76896, semiDue: 1602, outstanding: 73692, daysLate: 158, isAL: false, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 0 },
+      { id: 'LN-2026-9028', name: 'Arnelito Pangandaman', clientType: 'Individual', unit: 'Yamaha Sniper 155', dealer: 'Wheeltek', location: 'Cebu City', srp: 125900, dpPct: 20, totalLoan: 120864, semiDue: 2518, outstanding: 115828, daysLate: 189, isAL: true, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 0 }
     ];
-    
 
-function getSharedBorrowers() {
+    function getSharedBorrowers() {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(STANDARD_BORROWERS_SEED));
@@ -217,7 +215,6 @@ function getSharedBorrowers() {
           ...b
         }));
 
-      // Automatically append any new borrowers from STANDARD_BORROWERS_SEED not yet in localStorage
       const existingIds = new Set(existing.map(b => b.id));
       const missingSeeds = STANDARD_BORROWERS_SEED.filter(s => !existingIds.has(s.id));
 
@@ -235,10 +232,10 @@ function getSharedBorrowers() {
     }
 
     function resetBalancedPortfolio() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_BORROWERS));
-      localStorage.setItem(ACTIVE_CUSTOMER_KEY, DEFAULT_BORROWERS[0].id);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(STANDARD_BORROWERS_SEED));
+      localStorage.setItem(ACTIVE_CUSTOMER_KEY, STANDARD_BORROWERS_SEED[0].id);
       resetAllFilters();
-      showToast('Restored balanced portfolio (8 Current / 4 Past Due)');
+      showToast('Restored motorcycle portfolio (5 Current / 24 Delinquent)');
     }
 
     function getSharedLogs() {
@@ -253,16 +250,16 @@ function getSharedBorrowers() {
             'LN-2026-9002::t1-1': true,
             'LN-2026-9003::t2-1': true,
             'LN-2026-9003::t2-2': true,
-            'LN-2026-9004::t3-1': true
+            'LN-2026-9013::t3-1': true
           },
           customActionItems: {},
           actionsTakenLog: [
             {
               id: 'ACT-1004',
-              borrowerId: 'LN-2026-9004',
-              borrowerName: 'Apex Courier Logistics Inc.',
+              borrowerId: 'LN-2026-9013',
+              borrowerName: 'Victorino Morales',
               actionType: 'Foreclosure Endorsement',
-              notes: 'Endorsed NPL account (104 DPD) to Cebu Legal for Extrajudicial Foreclosure & Certificate of Sale annotation (1.5-Yr Corporate redemption).',
+              notes: 'Endorsed NPL account (112 DPD) to Pasig Legal for Extrajudicial Foreclosure & Replevin.',
               officer: 'RLG Legal Officer',
               time: '09:40 AM'
             },
@@ -280,7 +277,7 @@ function getSharedBorrowers() {
               borrowerId: 'LN-2026-9002',
               borrowerName: 'Bianca Reyes',
               actionType: 'Outbound Call & VYBE Rebate Offer',
-              notes: 'Contacted borrower via phone; advised ₱200 cashback + 5 raffle entries in VYBE upon curing 38 DPD balance.',
+              notes: 'Contacted borrower via phone; advised RECOVER reward (₱25 cashback + 5 raffle entries) in VYBE upon curing 22 DPD balance.',
               officer: 'H.O. Collections Desk',
               time: '11:05 AM'
             }
@@ -327,13 +324,16 @@ function getSharedBorrowers() {
           badgeClass: 'bg-emerald-100 text-emerald-800',
           handler: `${b.dealer} (Servicing)`,
           defaultActionItems: [
-            { id: 't0-1', priority: 'Routine', title: 'Send pre-due SMS & VYBE ₱50 cashback reminder', owner: 'Automated Billing' },
+            { id: 't0-1', priority: 'Routine', title: 'Send pre-due SMS & VYBE RE-VYBE raffle/cashback reminder', owner: 'Automated Billing' },
             { id: 't0-2', priority: 'Retention', title: 'Verify VYBE auto-debit enrollment status', owner: 'Digital Channels' }
           ],
           quickActions: ['Pre-Due SMS Sent', 'VYBE Auto-Debit Verified']
         };
       }
       if (b.daysLate <= 60) {
+        const revybeOffer = b.daysLate <= 30
+          ? 'Offer VYBE RECOVER Reward (₱25 cashback + 5 raffle entries)'
+          : 'Offer VYBE RECOVER+ Reward (₱50 cashback + 10 raffle entries)';
         return {
           tierKey: '1-60',
           tierLabel: `${b.daysLate} DPD • Past Due`,
@@ -343,7 +343,7 @@ function getSharedBorrowers() {
           defaultActionItems: [
             { id: 't1-1', priority: 'High', title: 'Execute Day-15/30 outbound collection call & SMS blast', owner: 'H.O. Collections' },
             { id: 't1-2', priority: 'High', title: 'Secure documented Promise-to-Pay (PTP) date & amount', owner: 'H.O. Collections' },
-            { id: 't1-3', priority: 'Incentive', title: 'Offer VYBE 30-DPD Recovery Reward (₱200 + 5 raffles)', owner: 'H.O. Collections' }
+            { id: 't1-3', priority: 'Incentive', title: revybeOffer, owner: 'H.O. Collections' }
           ],
           quickActions: ['Outbound Call & SMS', 'Promise-to-Pay (PTP) Secured', 'VYBE Recovery Offer Sent']
         };
@@ -475,6 +475,11 @@ function getSharedBorrowers() {
 
     function selectBorrower(id) {
       localStorage.setItem(ACTIVE_CUSTOMER_KEY, id);
+      const list = getSharedBorrowers();
+      const chosen = list.find(b => b.id === id);
+      if (chosen) {
+        showToast(`Active customer synced to VYBE: ${chosen.name} (${chosen.id})`);
+      }
       renderDashboard();
     }
 
@@ -662,6 +667,7 @@ function getSharedBorrowers() {
       if (filtered.length > 0) {
         if (!selectedBorrowerId || !filtered.some(b => b.id === selectedBorrowerId)) {
           selectedBorrowerId = filtered[0].id;
+          localStorage.setItem(ACTIVE_CUSTOMER_KEY, selectedBorrowerId);
         }
       } else {
         selectedBorrowerId = null;
@@ -765,7 +771,7 @@ function getSharedBorrowers() {
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${sMeta.badgeClass}">${sMeta.tierLabel}</span>
                 <span class="text-[11px] font-mono font-bold text-[#5F6D6E]">${sb.id}</span>
                 ${sb.isAL ? `<span class="px-1.5 py-0.5 rounded bg-purple-100 text-purple-800 text-[9px] font-extrabold">AL Endorsed</span>` : ''}
-                <span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[9px] font-extrabold">Synced Active</span>
+                <span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[9px] font-extrabold">Synced to VYBE</span>
               </div>
               <h2 class="text-base font-extrabold text-[#1D292A] mt-1">${sb.name}</h2>
               <p class="text-[11px] text-[#5F6D6E]">${sb.unit} &bull; ${sb.location} &bull; ${sb.dealer}</p>
@@ -906,3 +912,5 @@ function getSharedBorrowers() {
 
     renderDashboard();
   </script>
+</body>
+</html>
