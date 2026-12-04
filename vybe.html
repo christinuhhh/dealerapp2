@@ -1932,19 +1932,17 @@
 
     renderVybeApp();
 
-    function disconnectLoan() {
-      localStorage.removeItem('bpi_rlg_active_customer_id_v3');
-      localStorage.removeItem('vybe_active_loan_id');
+function disconnectLoan() {
+  // 1. Set an explicit flag so VYBE stays disconnected on reload
+  localStorage.setItem('vybe_loan_disconnected_v3', 'true');
 
-      if (typeof activeBorrowerId !== 'undefined') activeBorrowerId = null;
-      if (typeof selectedCustomerId !== 'undefined') selectedCustomerId = null;
+  // 2. Remove all active customer keys
+  localStorage.removeItem('bpi_rlg_active_customer_id_v3');
+  localStorage.removeItem('vybe_active_loan_id');
 
-      const loanInput = document.getElementById('loanAccountInput') || document.getElementById('connectLoanInput');
-      if (loanInput) loanInput.value = '';
-
-      updateDisconnectBtn();
-      location.reload();
-    }
+  // 3. Reload so VYBE opens in the disconnected state
+  location.reload();
+}
 
     function updateDisconnectBtn() {
       const btn = document.getElementById('topDisconnectBtn');
