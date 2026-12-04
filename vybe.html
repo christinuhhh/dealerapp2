@@ -74,7 +74,7 @@
     <!-- TOP BAR -->
     <div class="bg-[#1D1E20] text-white px-4 py-2 border-b border-slate-700 flex items-center justify-between gap-2">
       <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">VYBE Customer View</span>
-      <a href="dashboard.html" class="px-2.5 py-0.5 rounded bg-white/10 hover:bg-white/20 text-[10px] font-bold text-white">RLG</a>
+      <a href="dashboard_3.html" class="px-2.5 py-0.5 rounded bg-white/10 hover:bg-white/20 text-[10px] font-bold text-white">RLG</a>
     </div>
 
     <!-- =============================================================== -->
@@ -144,13 +144,13 @@
         </div>
       </section>
 
-      <!-- Integrated BPI Loan Quick-Pay Card (Shown only after connecting the loan number in Profile) -->
+      <!-- Integrated BPI Loan Quick-Pay Card -->
       <section id="home-loan-section" class="hidden px-4 mt-4">
         <div class="vybe-card p-4 border-l-4 border-[#E31C25] space-y-3">
           <div class="flex items-start justify-between gap-2">
             <div>
               <div class="flex items-center gap-1.5 flex-wrap">
-                <span id="home-stage-pill" class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-extrabold">PROTECT: ₱50 + 1 Raffle Entry</span>
+                <span id="home-stage-pill" class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-extrabold">PROTECT: 1 Raffle Entry</span>
                 <span id="home-autodebit-pill" class="px-2 py-0.5 rounded-full bg-slate-100 text-[#6C757D] text-[10px] font-bold">Auto-Debit OFF</span>
               </div>
               <h2 class="text-sm font-extrabold text-[#1D1E20] mt-1.5">BPI Loan</h2>
@@ -158,7 +158,7 @@
             </div>
             <div class="text-right">
               <span class="text-[10px] text-[#6C757D] block">Outstanding</span>
-              <strong id="home-loan-bal" class="text-sm font-extrabold text-[#1D1E20]">PHP 108,810.00</strong>
+              <strong id="home-loan-bal" class="text-sm font-extrabold text-[#1D1E20]">PHP 52,128.00</strong>
             </div>
           </div>
 
@@ -170,7 +170,7 @@
             <div class="w-full h-1.5 rounded-full bg-amber-200/70 overflow-hidden">
               <div id="home-streak-bar" class="h-full bg-amber-500 rounded-full transition-all" style="width: 66%"></div>
             </div>
-            <p id="home-streak-desc" class="text-[10px] text-amber-900/90">Pay 100% monthly for <strong>₱50.00 cashback</strong> (or pro-rata % for partial payments) + streak raffle entries.</p>
+            <p id="home-streak-desc" class="text-[10px] text-amber-900/90">Stay on time for 3 consecutive months to unlock <strong>PROTECT+ (₱10 cashback + 3 raffle entries)</strong>.</p>
           </div>
 
           <div class="grid grid-cols-2 gap-2">
@@ -184,7 +184,7 @@
         </div>
       </section>
 
-      <!-- CUSTOMER JOURNEY METER CARD (Shown only after connecting the loan number in Profile) -->
+      <!-- CUSTOMER JOURNEY METER CARD -->
       <section id="home-journey-section" class="hidden px-4 mt-4">
         <div onclick="openVybeJourneyModal()" class="rounded-2xl bg-gradient-to-r from-[#0077B6] via-[#0096C7] to-[#00B4D8] p-4 text-white shadow-md cursor-pointer space-y-2.5 active:scale-[0.99] transition-transform">
           <div class="flex items-center justify-between">
@@ -217,8 +217,8 @@
         <div class="flex gap-3 overflow-x-auto no-scrollbar pr-4 pb-1">
           <div onclick="openVybeScreen('bpirewards')" class="shrink-0 w-36 rounded-2xl bg-gradient-to-br from-rose-600 to-amber-500 p-3 text-white cursor-pointer">
             <span class="text-[9px] font-extrabold bg-white/20 px-1.5 py-0.5 rounded">RE-VYBE REBATES</span>
-            <p class="text-xs font-extrabold mt-2">Protect &amp; Earn</p>
-            <p class="text-[10px] text-rose-100 mt-0.5">Up to ₱50 Cashback + Raffle</p>
+            <p class="text-xs font-extrabold mt-2">Return &amp; Earn</p>
+            <p class="text-[10px] text-rose-100 mt-0.5">₱10–₱50 Cashback + Raffles</p>
           </div>
           <div onclick="openVybeScreen('bpirewards')" class="shrink-0 w-36 rounded-2xl bg-gradient-to-br from-indigo-600 to-sky-500 p-3 text-white cursor-pointer">
             <span class="text-[9px] font-extrabold bg-white/20 px-1.5 py-0.5 rounded">1,750 PTS</span>
@@ -437,7 +437,7 @@
     </div>
 
     <!-- =============================================================== -->
-    <!-- SCREEN 4: PROFILE (SCROLLABLE, FULL AVATAR VISIBLE)             -->
+    <!-- SCREEN 4: PROFILE                                               -->
     <!-- =============================================================== -->
     <div id="vybe-screen-profile" class="hidden pb-10">
       <div class="bg-[#E31C25] text-white px-5 pt-4 pb-6">
@@ -510,9 +510,6 @@
     </div>
 
     <!-- =============================================================== -->
-    <!-- SCREEN 5: SETTINGS — AUTO-DEBIT CONFIGURATION & SIMULATION      -->
-    <!-- =============================================================== -->
-<!-- =============================================================== -->
     <!-- SCREEN 5: SETTINGS — AUTO-DEBIT CONFIGURATION & SIMULATION      -->
     <!-- =============================================================== -->
     <div id="vybe-screen-settings" class="hidden pb-6">
@@ -658,7 +655,7 @@
     </div>
   </div>
 
-  <!-- MODAL 0B: RE-VYBE REWARDS SYSTEM EXPLAINER -->
+  <!-- MODAL 0B: RE-VYBE REWARDS SYSTEM EXPLAINER (MATCHED TO SCREENSHOT) -->
   <div id="vybe-revybe-info-modal" onclick="if(event.target===this) closeRevybeInfoModal()" class="fixed inset-0 z-[85] hidden bg-black/65 flex items-end justify-center">
     <div class="bg-white w-full max-w-[430px] rounded-t-3xl p-5 space-y-3.5 max-h-[88vh] overflow-y-auto">
       <div class="flex items-center justify-between">
@@ -670,64 +667,70 @@
       </div>
 
       <p class="text-xs text-[#6C757D] leading-relaxed">
-        Every full monthly payment on your Loan earns <strong>₱50.00 cashback</strong> plus stage raffle entries. Any partial payment (daily, semi-monthly, or custom) earns that exact percentage of ₱50.00:
+        Your RE-VYBE reward depends on your current stage and segment. Full monthly payments earn the full stage cashback below, while partial payments earn a pro-rata share of that stage's cashback:
       </p>
 
       <div class="space-y-2 text-xs">
         <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 flex items-center justify-between gap-2">
           <div>
             <span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[9.5px] font-extrabold">PROTECT</span>
-            <p class="text-[11px] text-[#1D1E20] font-bold mt-1">Current &bull; Pay on or before due date</p>
+            <p class="text-[11px] text-[#1D1E20] font-bold mt-1">Current &bull; Pays on or before due date</p>
+            <p class="text-[10px] text-[#6C757D]">Objective: Reinforce good payment habits</p>
           </div>
-          <strong class="text-xs font-extrabold text-emerald-800 text-right shrink-0">₱50 + 1 Raffle</strong>
+          <strong class="text-xs font-extrabold text-emerald-800 text-right shrink-0">🎟️ 1 raffle entry</strong>
         </div>
 
         <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-300 flex items-center justify-between gap-2">
           <div>
             <span class="px-2 py-0.5 rounded bg-emerald-700 text-white text-[9.5px] font-extrabold">PROTECT+</span>
             <p class="text-[11px] text-[#1D1E20] font-bold mt-1">Current &bull; 3 consecutive on-time payments</p>
+            <p class="text-[10px] text-[#6C757D]">Objective: Build repayment consistency</p>
           </div>
-          <strong class="text-xs font-extrabold text-emerald-800 text-right shrink-0">₱50 + 3 Raffles</strong>
+          <strong class="text-xs font-extrabold text-emerald-800 text-right shrink-0">₱10 + 3 raffle entries</strong>
         </div>
 
         <div class="p-3 rounded-xl bg-amber-50/80 border border-amber-200 flex items-center justify-between gap-2">
           <div>
             <span class="px-2 py-0.5 rounded bg-amber-500 text-white text-[9.5px] font-extrabold">RECOVER</span>
-            <p class="text-[11px] text-[#1D1E20] font-bold mt-1">1–30 DPD &bull; Pay arrears &amp; return to current</p>
+            <p class="text-[11px] text-[#1D1E20] font-bold mt-1">Early Delinquent (1–30 DPD) &bull; Pays arrears &amp; returns to current</p>
+            <p class="text-[10px] text-[#6C757D]">Objective: Accelerate delinquency cure</p>
           </div>
-          <strong class="text-xs font-extrabold text-amber-900 text-right shrink-0">₱50 + 5 Raffles</strong>
+          <strong class="text-xs font-extrabold text-amber-900 text-right shrink-0">₱25 + 5 raffle entries</strong>
         </div>
 
         <div class="p-3 rounded-xl bg-rose-50/80 border border-rose-200 flex items-center justify-between gap-2">
           <div>
             <span class="px-2 py-0.5 rounded bg-[#E31C25] text-white text-[9.5px] font-extrabold">RECOVER+</span>
-            <p class="text-[11px] text-[#1D1E20] font-bold mt-1">31–90 DPD &bull; Fully cure delinquent account</p>
+            <p class="text-[11px] text-[#1D1E20] font-bold mt-1">Higher-Risk Delinquent (31–90 DPD) &bull; Fully cures delinquent account</p>
+            <p class="text-[10px] text-[#6C757D]">Objective: Recover high-risk accounts</p>
           </div>
-          <strong class="text-xs font-extrabold text-[#E31C25] text-right shrink-0">₱50 + 10 Raffles</strong>
+          <strong class="text-xs font-extrabold text-[#E31C25] text-right shrink-0">₱50 + 10 raffle entries</strong>
         </div>
 
         <div class="p-3 rounded-xl bg-sky-50/80 border border-sky-200 flex items-center justify-between gap-2">
           <div>
             <span class="px-2 py-0.5 rounded bg-sky-600 text-white text-[9.5px] font-extrabold">RETAIN</span>
-            <p class="text-[11px] text-[#1D1E20] font-bold mt-1">Recovered &bull; Stay current 3 mos. after cure</p>
+            <p class="text-[11px] text-[#1D1E20] font-bold mt-1">Previously Recovered &bull; Remains current 3 consecutive mos. after cure</p>
+            <p class="text-[10px] text-[#6C757D]">Objective: Sustain recovery and prevent relapse</p>
           </div>
-          <strong class="text-xs font-extrabold text-sky-800 text-right shrink-0">₱50 + 5 Raffles</strong>
+          <strong class="text-xs font-extrabold text-sky-800 text-right shrink-0">₱25 + 5 raffle entries</strong>
         </div>
 
         <div class="p-3 rounded-xl bg-purple-50/80 border border-purple-200 flex items-center justify-between gap-2">
           <div>
             <span class="px-2 py-0.5 rounded bg-purple-700 text-white text-[9.5px] font-extrabold">CHAMPION</span>
-            <p class="text-[11px] text-[#1D1E20] font-bold mt-1">6–12 mos. of sustained good payment discipline</p>
+            <p class="text-[11px] text-[#1D1E20] font-bold mt-1">Best Performing &bull; Excellent payment behavior for 6–12 months</p>
+            <p class="text-[10px] text-[#6C757D]">Objective: Recognize loyalty and long-term discipline</p>
           </div>
-          <strong class="text-xs font-extrabold text-purple-900 text-right shrink-0">₱50 + Grand Raffle</strong>
+          <strong class="text-xs font-extrabold text-purple-900 text-right shrink-0">Grand raffle</strong>
         </div>
       </div>
 
       <div class="p-3 rounded-xl bg-[#1D1E20] text-white text-[11px] space-y-1">
-        <p class="font-extrabold text-amber-300">Pro-Rata Cashback Examples (out of ₱50.00)</p>
-        <p>&bull; <strong>100% Full Monthly:</strong> 100% of ₱50 = <strong>₱50.00 cashback</strong></p>
-        <p>&bull; <strong>50% Semi-Monthly:</strong> 50% of ₱50 = <strong>₱25.00 cashback</strong></p>
-        <p>&bull; <strong>25% Partial Payment:</strong> 25% of ₱50 = <strong>₱12.50 cashback</strong></p>
+        <p class="font-extrabold text-amber-300">Pro-Rata Cashback Calculation</p>
+        <p>&bull; <strong>Cashback Earned</strong> = Stage Cashback &times; (Amount Paid &divide; Full Monthly Due, capped at 100%)</p>
+        <p>&bull; Example (<strong>RECOVER</strong> ₱25): 100% monthly = <strong>₱25.00</strong>; 50% semi-monthly = <strong>₱12.50</strong></p>
+        <p>&bull; Example (<strong>RECOVER+</strong> ₱50): 100% monthly = <strong>₱50.00</strong>; 50% semi-monthly = <strong>₱25.00</strong></p>
       </div>
 
       <button type="button" onclick="closeRevybeInfoModal()" class="w-full py-3 rounded-full bg-[#E31C25] hover:bg-red-700 text-white text-xs font-extrabold">
@@ -741,7 +744,7 @@
     <div class="bg-white w-full max-w-[430px] rounded-t-3xl p-5 space-y-4">
       <div class="flex items-center justify-between">
         <div>
-          <span id="vpay-stage-badge" class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[10px] font-extrabold">PROTECT • Full Monthly: ₱50.00</span>
+          <span id="vpay-stage-badge" class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[10px] font-extrabold">PROTECT • 1 Raffle Entry</span>
           <h3 class="text-base font-extrabold text-[#1D1E20] mt-1" id="vpay-cust-title">Pay BPI Loan</h3>
         </div>
         <button type="button" onclick="closeLoanPayModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold text-sm">&times;</button>
@@ -756,7 +759,7 @@
       </div>
 
       <div>
-        <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#6C757D] mb-1.5">Daily / Partial Micro-Payments (% of Monthly = % of ₱50)</p>
+        <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#6C757D] mb-1.5">Daily / Partial Micro-Payments (Pro-Rata Share)</p>
         <div class="grid grid-cols-3 gap-2">
           <button type="button" onclick="setVybePayAmount(250)" class="p-2 rounded-xl border border-slate-200 bg-[#F8F9FA] text-center hover:border-[#E31C25]">
             <span class="block text-[9px] font-bold text-[#6C757D]">Daily</span>
@@ -770,8 +773,8 @@
           </button>
           <button type="button" onclick="setVybePayPreset('quarter')" class="p-2 rounded-xl border border-slate-200 bg-[#F8F9FA] text-center hover:border-[#E31C25]">
             <span class="block text-[9px] font-bold text-[#6C757D]">25% Share</span>
-            <strong id="vpay-quarter-amt" class="text-xs font-extrabold">₱1,520</strong>
-            <span id="vpay-quarter-sub" class="block text-[9px] text-emerald-700 font-bold">₱12.50 (25%)</span>
+            <strong id="vpay-quarter-amt" class="text-xs font-extrabold">₱760</strong>
+            <span id="vpay-quarter-sub" class="block text-[9px] text-emerald-700 font-bold">25%</span>
           </button>
         </div>
       </div>
@@ -781,13 +784,13 @@
         <div class="grid grid-cols-2 gap-2">
           <button type="button" onclick="setVybePayPreset('semi')" class="p-2.5 rounded-xl border border-slate-200 bg-[#F8F9FA] text-left hover:border-[#E31C25]">
             <span class="text-[10px] font-bold text-[#6C757D] block">Semi-Monthly (50%)</span>
-            <strong id="vpay-semi-amt" class="text-xs font-extrabold text-[#1D1E20]">PHP 3,040.00</strong>
-            <span id="vpay-semi-rebate" class="block text-[10px] font-bold text-emerald-700">₱25.00 (50%)</span>
+            <strong id="vpay-semi-amt" class="text-xs font-extrabold text-[#1D1E20]">PHP 1,520.00</strong>
+            <span id="vpay-semi-rebate" class="block text-[10px] font-bold text-emerald-700">1 raffle entry</span>
           </button>
           <button type="button" onclick="setVybePayPreset('monthly')" class="p-2.5 rounded-xl border border-rose-200 bg-rose-50/60 text-left hover:border-[#E31C25]">
             <span class="text-[10px] font-bold text-[#E31C25] block">Monthly (100% Full)</span>
-            <strong id="vpay-monthly-amt" class="text-xs font-extrabold text-[#1D1E20]">PHP 6,080.00</strong>
-            <span id="vpay-monthly-rebate" class="block text-[10px] font-bold text-emerald-700">₱50.00 (100%)</span>
+            <strong id="vpay-monthly-amt" class="text-xs font-extrabold text-[#1D1E20]">PHP 3,040.00</strong>
+            <span id="vpay-monthly-rebate" class="block text-[10px] font-bold text-emerald-700">1 raffle entry</span>
           </button>
         </div>
       </div>
@@ -795,7 +798,7 @@
       <div>
         <div class="flex items-center justify-between mb-1">
           <label class="text-xs font-bold text-[#6C757D]">Payment Amount (PHP)</label>
-          <span id="vpay-live-rebate" class="text-[11px] font-extrabold text-emerald-700">RE-VYBE: ₱50.00 (100%)</span>
+          <span id="vpay-live-rebate" class="text-[11px] font-extrabold text-emerald-700">RE-VYBE: 1 raffle entry</span>
         </div>
         <input id="vpay-amount-input" type="number" step="0.01" oninput="updateLiveRebatePreview()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base font-extrabold text-[#1D1E20]" />
       </div>
@@ -816,7 +819,7 @@
       <div>
         <span id="confetti-stage-tag" class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold uppercase tracking-wider">RE-VYBE Reward Unlocked</span>
         <h3 class="text-lg font-extrabold text-[#1D1E20] mt-1.5">You Earned RE-VYBE Rewards!</h3>
-        <p id="confetti-rebate-amt" class="text-xl font-extrabold text-emerald-600 mt-1">+PHP 50.00 + 1 raffle entry</p>
+        <p id="confetti-rebate-amt" class="text-xl font-extrabold text-emerald-600 mt-1">+1 raffle entry</p>
       </div>
 
       <!-- Exact Cashback & Raffle Summary Box -->
@@ -831,7 +834,7 @@
         </div>
         <div class="flex justify-between">
           <span class="text-[#6C757D]">Cashback Credited:</span>
-          <strong id="confetti-cashback-val" class="text-emerald-700">PHP 50.00 (100% of ₱50)</strong>
+          <strong id="confetti-cashback-val" class="text-emerald-700">PHP 0.00</strong>
         </div>
         <div class="flex justify-between">
           <span class="text-[#6C757D]">Raffle Entries Earned:</span>
@@ -840,7 +843,7 @@
       </div>
 
       <p id="confetti-rebate-desc" class="text-xs text-[#6C757D] leading-relaxed">
-        Credited directly to your VYBE eWallet for your loan payment.
+        Credited directly to your VYBE account for your loan payment.
       </p>
       <div class="grid grid-cols-2 gap-2 pt-1">
         <button type="button" onclick="closeRebateConfettiPopup(); openVybeScreen('bpirewards');" class="py-2.5 rounded-full border border-[#E31C25] text-[#E31C25] text-xs font-extrabold">
@@ -912,8 +915,8 @@
         </div>
 
         <div class="flex items-center justify-between text-[11px] text-sky-100 font-bold">
-          <span id="vybe-modal-paid-amt">Paid: PHP 37,110.00</span>
-          <span id="vybe-modal-total-amt">Goal: PHP 145,920.00</span>
+          <span id="vybe-modal-paid-amt">Paid: PHP 17,376.00</span>
+          <span id="vybe-modal-total-amt">Goal: PHP 69,504.00</span>
         </div>
       </div>
 
@@ -936,44 +939,51 @@
     const ACTIVE_CUSTOMER_KEY = 'bpi_rlg_active_customer_id_v3';
     const CONNECTED_LOANS_KEY = 'bpi_vybe_connected_loans_v3';
     const VYBE_STATE_KEY = 'bpi_vybe_wallet_state_v3';
-    const FULL_MONTHLY_CASHBACK_CAP = 50;
-    
+
+    const BPI_REWARDS_TIERS = [
+      { name: 'CLASSIC', min: 0, max: 4000, rangeText: '0 to 4,000 points', bgClass: 'bg-[#F5C243]', textClass: 'text-[#1D1E20]' },
+      { name: 'PREMIUM', min: 4001, max: 12000, rangeText: '4,001 to 12,000 points', bgClass: 'bg-[#0E7C7B]', textClass: 'text-white' },
+      { name: 'PREFERRED', min: 12001, max: 26000, rangeText: '12,001 to 26,000 points', bgClass: 'bg-[#1D292A]', textClass: 'text-amber-300' },
+      { name: 'NEXT', min: 26001, max: 9999999, rangeText: '26,001+ points', bgClass: 'bg-[#E31C25]', textClass: 'text-white' }
+    ];
+
     const STANDARD_BORROWERS_SEED = [
-      // CURRENT / PROTECT & PROTECT+
+      // CURRENT / PROTECT & PROTECT+ (5 Accounts)
       { id: 'LN-2026-9001', name: 'Carlo Mendoza', clientType: 'Individual', unit: 'Honda BeAT Playful', dealer: 'Motortrade', location: 'Makati', srp: 72400, dpPct: 20, totalLoan: 69504, semiDue: 1448, outstanding: 52128, daysLate: 0, isAL: false, currentStreakMonths: 2, inRetainPhase: false, goodMonthsTotal: 5 },
       { id: 'LN-2026-9004', name: 'Dante Soriano', clientType: 'Individual', unit: 'Honda Click 125i', dealer: 'Motortrade', location: 'Pasig', srp: 81900, dpPct: 20, totalLoan: 78624, semiDue: 1638, outstanding: 45864, daysLate: 0, isAL: false, currentStreakMonths: 1, inRetainPhase: false, goodMonthsTotal: 7 },
       { id: 'LN-2026-9006', name: 'Grace Santos', clientType: 'Individual', unit: 'Yamaha Mio i 125', dealer: 'Sumisho Motor', location: 'Taguig', srp: 77900, dpPct: 20, totalLoan: 74784, semiDue: 1558, outstanding: 37392, daysLate: 0, isAL: false, currentStreakMonths: 2, inRetainPhase: true, goodMonthsTotal: 8 },
-      { id: 'LN-2026-9008', name: 'Paolo Gutierrez', clientType: 'Corporate', unit: 'Honda TMX125 Alpha (3 Units)', dealer: 'Wheeltek', location: 'Makati', srp: 170700, dpPct: 25, totalLoan: 153600, semiDue: 3200, outstanding: 76800, daysLate: 0, isAL: false, currentStreakMonths: 2, inRetainPhase: false, goodMonthsTotal: 10 },
-      { id: 'LN-2026-9009', name: 'Katrina Velasco', clientType: 'Individual', unit: 'Toyota Vios 1.3 XLE CVT', dealer: 'Toyota Makati', location: 'Makati', srp: 902000, dpPct: 20, totalLoan: 865920, semiDue: 7216, outstanding: 649440, daysLate: 0, isAL: true, currentStreakMonths: 3, inRetainPhase: false, goodMonthsTotal: 9 },
+      { id: 'LN-2026-9008', name: 'Paolo Gutierrez', clientType: 'Corporate', unit: 'Honda TMX125 Alpha (2 Units)', dealer: 'Wheeltek', location: 'Makati', srp: 113800, dpPct: 25, totalLoan: 102432, semiDue: 2134, outstanding: 51216, daysLate: 0, isAL: false, currentStreakMonths: 2, inRetainPhase: false, goodMonthsTotal: 10 },
+      { id: 'LN-2026-9009', name: 'Katrina Velasco', clientType: 'Individual', unit: 'Yamaha Mio Gravis', dealer: 'Motortrade', location: 'Makati', srp: 93900, dpPct: 20, totalLoan: 90144, semiDue: 1878, outstanding: 67608, daysLate: 0, isAL: false, currentStreakMonths: 3, inRetainPhase: false, goodMonthsTotal: 9 },
 
-      // EARLY DELINQUENCY (1–30 DPD / RECOVER)
+      // EARLY DELINQUENCY (1–30 DPD / RECOVER — 7 Accounts)
       { id: 'LN-2026-9002', name: 'Bianca Reyes', clientType: 'Individual', unit: 'Yamaha Mio Sporty', dealer: 'Wheeltek', location: 'Quezon City', srp: 73900, dpPct: 20, totalLoan: 70944, semiDue: 1478, outstanding: 62076, daysLate: 22, isAL: false, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 2 },
       { id: 'LN-2026-9005', name: 'Patricia Lim', clientType: 'Individual', unit: 'Suzuki Skydrive Sport', dealer: 'Wheeltek', location: 'Cebu City', srp: 72900, dpPct: 15, totalLoan: 74352, semiDue: 1549, outstanding: 65058, daysLate: 12, isAL: false, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 1 },
-      { id: 'LN-2026-9010', name: 'Marco Antonio Cruz', clientType: 'Individual', unit: 'Mitsubishi Xpander GLS', dealer: 'Diamond Motor', location: 'Mandaluyong', srp: 1198000, dpPct: 20, totalLoan: 1150080, semiDue: 9584, outstanding: 977568, daysLate: 18, isAL: true, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 3 },
+      { id: 'LN-2026-9010', name: 'Marco Antonio Cruz', clientType: 'Individual', unit: 'Honda Wave RSX', dealer: 'Motortrade', location: 'Mandaluyong', srp: 65900, dpPct: 20, totalLoan: 63264, semiDue: 1318, outstanding: 55356, daysLate: 18, isAL: false, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 3 },
       { id: 'LN-2026-9017', name: 'Angela Marie Tan', clientType: 'Individual', unit: 'Honda NAVi', dealer: 'Motortrade', location: 'Manila', srp: 56900, dpPct: 20, totalLoan: 54624, semiDue: 1138, outstanding: 50072, daysLate: 8, isAL: false, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 1 },
-      { id: 'LN-2026-9018', name: 'Ferdinand Ocampo', clientType: 'Individual', unit: 'Suzuki Ertiga Hybrid GL', dealer: 'Suzuki Auto Shaw', location: 'Mandaluyong', srp: 1128000, dpPct: 20, totalLoan: 1082880, semiDue: 9024, outstanding: 956544, daysLate: 15, isAL: true, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 2 },
+      { id: 'LN-2026-9018', name: 'Ferdinand Ocampo', clientType: 'Individual', unit: 'Suzuki Smash 115', dealer: 'Sumisho Motor', location: 'Mandaluyong', srp: 66900, dpPct: 20, totalLoan: 64224, semiDue: 1338, outstanding: 56196, daysLate: 15, isAL: false, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 2 },
       { id: 'LN-2026-9019', name: 'Maricel Soriano-Diaz', clientType: 'Individual', unit: 'Honda Click 125i', dealer: 'Wheeltek', location: 'Laguna', srp: 81900, dpPct: 15, totalLoan: 83520, semiDue: 1740, outstanding: 73080, daysLate: 27, isAL: false, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 2 },
+      { id: 'LN-2026-9029', name: 'Dennis Evangelista', clientType: 'Individual', unit: 'Yamaha Sight 115', dealer: 'Sumisho Motor', location: 'Pasig', srp: 64900, dpPct: 15, totalLoan: 66192, semiDue: 1379, outstanding: 57918, daysLate: 19, isAL: false, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 1 },
 
-      // MID DELINQUENCY (31–90 DPD / RECOVER+)
-      { id: 'LN-2026-9003', name: 'Jerome Villanueva', clientType: 'Individual', unit: 'Honda XRM125 DS', dealer: 'Sumisho Motor', location: 'Makati', srp: 71900, dpPct: 15, totalLoan: 73344, semiDue: 1528, outstanding: 36672, daysLate: 45, isAL: false, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 4 },
-      { id: 'LN-2026-9007', name: 'Ramon Bautista', clientType: 'Individual', unit: 'Honda Click 160', dealer: 'Motortrade', location: 'Davao City', srp: 116900, dpPct: 20, totalLoan: 112224, semiDue: 2338, outstanding: 93520, daysLate: 68, isAL: false, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 3 },
-      { id: 'LN-2026-9011', name: 'Clarissa Navarro', clientType: 'Individual', unit: 'Honda BR-V 1.5 S CVT', dealer: 'Honda Cars QC', location: 'Quezon City', srp: 1150000, dpPct: 20, totalLoan: 1104000, semiDue: 9200, outstanding: 993600, daysLate: 54, isAL: true, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 2 },
-      { id: 'LN-2026-9012', name: 'Eduardo Pascual', clientType: 'Corporate', unit: 'Honda TMX125 Alpha (4 Units)', dealer: 'Motortrade', location: 'Caloocan', srp: 227600, dpPct: 20, totalLoan: 218496, semiDue: 4552, outstanding: 182080, daysLate: 79, isAL: false, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 1 },
-      { id: 'LN-2026-9020', name: 'Renato Magallanes', clientType: 'Individual', unit: 'Nissan Navara VE Calibre', dealer: 'Nissan Quezon Ave', location: 'Quezon City', srp: 1455000, dpPct: 20, totalLoan: 1396800, semiDue: 11640, outstanding: 1257120, daysLate: 38, isAL: true, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 2 },
+      // MID DELINQUENCY (31–90 DPD / RECOVER+ — 8 Accounts)
+      { id: 'LN-2026-9003', name: 'Jerome Villanueva', clientType: 'Individual', unit: 'Honda XRM125 DS', dealer: 'Sumisho Motor', location: 'Makati', srp: 71900, dpPct: 15, totalLoan: 73344, semiDue: 1528, outstanding: 36672, daysLate: 45, isAL: true, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 4 },
+      { id: 'LN-2026-9007', name: 'Ramon Bautista', clientType: 'Individual', unit: 'Honda Click 160', dealer: 'Motortrade', location: 'Davao City', srp: 116900, dpPct: 20, totalLoan: 112224, semiDue: 2338, outstanding: 93520, daysLate: 68, isAL: true, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 3 },
+      { id: 'LN-2026-9011', name: 'Clarissa Navarro', clientType: 'Individual', unit: 'Yamaha Mio Gear S', dealer: 'Wheeltek', location: 'Quezon City', srp: 84400, dpPct: 20, totalLoan: 81024, semiDue: 1688, outstanding: 72584, daysLate: 54, isAL: true, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 2 },
+      { id: 'LN-2026-9012', name: 'Eduardo Pascual', clientType: 'Corporate', unit: 'Yamaha YTX 125 (2 Units)', dealer: 'Motortrade', location: 'Caloocan', srp: 114000, dpPct: 20, totalLoan: 109440, semiDue: 2280, outstanding: 91200, daysLate: 79, isAL: false, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 1 },
+      { id: 'LN-2026-9020', name: 'Renato Magallanes', clientType: 'Individual', unit: 'Honda RS125 Fi', dealer: 'Motortrade', location: 'Quezon City', srp: 75900, dpPct: 20, totalLoan: 72864, semiDue: 1518, outstanding: 65274, daysLate: 38, isAL: true, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 2 },
       { id: 'LN-2026-9021', name: 'Lourdes Evangelista', clientType: 'Individual', unit: 'Yamaha Mio Gear', dealer: 'Sumisho Motor', location: 'Bulacan', srp: 79400, dpPct: 15, totalLoan: 80976, semiDue: 1687, outstanding: 70854, daysLate: 49, isAL: false, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 1 },
-      { id: 'LN-2026-9022', name: 'Gregorio Salcedo Jr.', clientType: 'Corporate', unit: 'Honda RS125 Fi (3 Units)', dealer: 'Motortrade', location: 'Batangas', srp: 227700, dpPct: 20, totalLoan: 218592, semiDue: 4554, outstanding: 182160, daysLate: 62, isAL: false, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 2 },
-      { id: 'LN-2026-9023', name: 'Camille Alonzo', clientType: 'Individual', unit: 'Ford Territory Titanium', dealer: 'Ford Global City', location: 'Taguig', srp: 1335000, dpPct: 20, totalLoan: 1281600, semiDue: 10680, outstanding: 1153440, daysLate: 84, isAL: true, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 1 },
+      { id: 'LN-2026-9022', name: 'Gregorio Salcedo Jr.', clientType: 'Corporate', unit: 'Honda TMX125 Alpha (2 Units)', dealer: 'Motortrade', location: 'Batangas', srp: 113800, dpPct: 20, totalLoan: 109248, semiDue: 2276, outstanding: 91040, daysLate: 62, isAL: false, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 2 },
+      { id: 'LN-2026-9023', name: 'Camille Alonzo', clientType: 'Individual', unit: 'Suzuki Burgman Street', dealer: 'Wheeltek', location: 'Taguig', srp: 83400, dpPct: 20, totalLoan: 80064, semiDue: 1668, outstanding: 71724, daysLate: 84, isAL: true, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 1 },
 
-      // SEVERE NPL (90+ DPD / NON-PERFORMING LOANS)
-      { id: 'LN-2026-9013', name: 'Victorino Morales', clientType: 'Individual', unit: 'Toyota Fortuner 2.4 G DSL', dealer: 'Toyota Pasig', location: 'Pasig', srp: 1875000, dpPct: 20, totalLoan: 1800000, semiDue: 15000, outstanding: 1650000, daysLate: 112, isAL: true, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 0 },
+      // SEVERE NPL (90+ DPD / NON-PERFORMING LOANS — 8 Accounts)
+      { id: 'LN-2026-9013', name: 'Victorino Morales', clientType: 'Individual', unit: 'Honda Click 125i', dealer: 'Motortrade', location: 'Pasig', srp: 81900, dpPct: 20, totalLoan: 78624, semiDue: 1638, outstanding: 72072, daysLate: 112, isAL: true, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 0 },
       { id: 'LN-2026-9014', name: 'Rowena Magbanua', clientType: 'Individual', unit: 'Honda BeAT Premium', dealer: 'Wheeltek', location: 'Iloilo City', srp: 74400, dpPct: 15, totalLoan: 75888, semiDue: 1581, outstanding: 69564, daysLate: 134, isAL: false, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 0 },
-      { id: 'LN-2026-9015', name: 'Noel Pangilinan', clientType: 'Corporate', unit: 'Mitsubishi L300 FB (2 Units)', dealer: 'Diamond Motor', location: 'Pampanga', srp: 1996000, dpPct: 25, totalLoan: 1796400, semiDue: 14970, outstanding: 1616760, daysLate: 98, isAL: true, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 1 },
+      { id: 'LN-2026-9015', name: 'Noel Pangilinan', clientType: 'Corporate', unit: 'Kawasaki Barako II (2 Units)', dealer: 'Wheeltek', location: 'Pampanga', srp: 184000, dpPct: 25, totalLoan: 165600, semiDue: 3450, outstanding: 148350, daysLate: 98, isAL: true, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 1 },
       { id: 'LN-2026-9016', name: 'Sheryl Anne Dizon', clientType: 'Individual', unit: 'Suzuki Avenis', dealer: 'Sumisho Motor', location: 'Cavite', srp: 80400, dpPct: 15, totalLoan: 82032, semiDue: 1709, outstanding: 78614, daysLate: 165, isAL: false, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 0 },
-      { id: 'LN-2026-9024', name: 'Teodoro Villafuerte', clientType: 'Individual', unit: 'Toyota Hilux 2.4 G 4x2 AT', dealer: 'Toyota Bicutan', location: 'Parañaque', srp: 1384000, dpPct: 20, totalLoan: 1328640, semiDue: 11072, outstanding: 1217920, daysLate: 105, isAL: true, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 0 },
+      { id: 'LN-2026-9024', name: 'Teodoro Villafuerte', clientType: 'Individual', unit: 'Honda Wave RSX Drum', dealer: 'Motortrade', location: 'Parañaque', srp: 62900, dpPct: 20, totalLoan: 60384, semiDue: 1258, outstanding: 55352, daysLate: 105, isAL: true, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 0 },
       { id: 'LN-2026-9025', name: 'Jocelyn Macapagal', clientType: 'Individual', unit: 'Yamaha Mio Soul i125', dealer: 'Wheeltek', location: 'Bacolod', srp: 79900, dpPct: 15, totalLoan: 81504, semiDue: 1698, outstanding: 74712, daysLate: 121, isAL: false, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 0 },
-      { id: 'LN-2026-9026', name: 'Bernardo Tolentino', clientType: 'Corporate', unit: 'Isuzu Traviz L Utility Van (2 Units)', dealer: 'Isuzu Alabang', location: 'Muntinlupa', srp: 2440000, dpPct: 25, totalLoan: 2196000, semiDue: 18300, outstanding: 2049600, daysLate: 142, isAL: true, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 0 },
+      { id: 'LN-2026-9026', name: 'Bernardo Tolentino', clientType: 'Corporate', unit: 'Honda TMX Supremo (2 Units)', dealer: 'Motortrade', location: 'Muntinlupa', srp: 157800, dpPct: 25, totalLoan: 142032, semiDue: 2959, outstanding: 130196, daysLate: 142, isAL: true, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 0 },
       { id: 'LN-2026-9027', name: 'Rosalinda Quirino', clientType: 'Individual', unit: 'Honda XRM125 DSX', dealer: 'Sumisho Motor', location: 'Cagayan de Oro', srp: 75400, dpPct: 15, totalLoan: 76896, semiDue: 1602, outstanding: 73692, daysLate: 158, isAL: false, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 0 },
-      { id: 'LN-2026-9028', name: 'Arnelito Pangandaman', clientType: 'Individual', unit: 'Mitsubishi Montero Sport GLX', dealer: 'Diamond Motor', location: 'Cebu City', srp: 1568000, dpPct: 20, totalLoan: 1505280, semiDue: 12544, outstanding: 1430016, daysLate: 189, isAL: true, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 0 }
+      { id: 'LN-2026-9028', name: 'Arnelito Pangandaman', clientType: 'Individual', unit: 'Yamaha Sniper 155', dealer: 'Wheeltek', location: 'Cebu City', srp: 125900, dpPct: 20, totalLoan: 120864, semiDue: 2518, outstanding: 115828, daysLate: 189, isAL: true, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 0 }
     ];
 
     let activeTierModalSlide = 0;
@@ -1093,7 +1103,7 @@
       }
 
       if (ctx.person && matched.id !== ctx.person.id) {
-        err.textContent = `Loan "${rawVal}" is not registered under ${ctx.displayName}.`;
+        err.textContent = `Loan "${rawVal}" is registered to ${matched.name}, not ${ctx.displayName}.`;
         err.classList.remove('hidden');
         return;
       }
@@ -1130,7 +1140,7 @@
       document.getElementById('vybe-revybe-info-modal').classList.add('hidden');
     }
 
-function getSharedBorrowers() {
+    function getSharedBorrowers() {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(STANDARD_BORROWERS_SEED));
@@ -1146,7 +1156,6 @@ function getSharedBorrowers() {
           ...b
         }));
 
-      // Automatically append any new borrowers from STANDARD_BORROWERS_SEED not yet in localStorage
       const existingIds = new Set(existing.map(b => b.id));
       const missingSeeds = STANDARD_BORROWERS_SEED.filter(s => !existingIds.has(s.id));
 
@@ -1186,7 +1195,7 @@ function getSharedBorrowers() {
             {
               type: 'info',
               title: 'Welcome to VYBE by BPI',
-              body: 'Enjoy seamless eWallet payments, rewards, and cashback.',
+              body: 'Enjoy seamless eWallet payments, rewards, and RE-VYBE cashback.',
               time: 'Today'
             }
           ]
@@ -1242,31 +1251,38 @@ function getSharedBorrowers() {
       document.getElementById('tier-modal-range').textContent = tier.rangeText;
     }
 
+    // EXACT RE-VYBE REWARDS MATRIX FROM SCREENSHOT:
+    // PROTECT: ₱0 + 1 raffle entry
+    // PROTECT+: ₱10 + 3 raffle entries
+    // RECOVER (1-30 DPD): ₱25 + 5 raffle entries
+    // RECOVER+ (31-90 DPD): ₱50 + 10 raffle entries
+    // RETAIN (Post-cure 3 mos): ₱25 + 5 raffle entries
+    // CHAMPION (6-12 mos discipline): Grand raffle
     function getStageBaseReward(borrower) {
       const dpd = Number(borrower.daysLate) || 0;
       if (dpd > 30) {
-        return { stage: 'RECOVER+', baseCashback: FULL_MONTHLY_CASHBACK_CAP, raffles: 10, isGrandRaffle: false };
+        return { stage: 'RECOVER+', baseCashback: 50, raffles: 10, isGrandRaffle: false };
       }
       if (dpd >= 1) {
-        return { stage: 'RECOVER', baseCashback: FULL_MONTHLY_CASHBACK_CAP, raffles: 5, isGrandRaffle: false };
+        return { stage: 'RECOVER', baseCashback: 25, raffles: 5, isGrandRaffle: false };
       }
       const nextStreak = (borrower.currentStreakMonths || 0) + 1;
       if (borrower.inRetainPhase) {
         if (nextStreak >= 3) {
-          return { stage: 'RETAIN', baseCashback: FULL_MONTHLY_CASHBACK_CAP, raffles: 5, isGrandRaffle: false };
+          return { stage: 'RETAIN', baseCashback: 25, raffles: 5, isGrandRaffle: false };
         }
-        return { stage: 'PROTECT', baseCashback: FULL_MONTHLY_CASHBACK_CAP, raffles: 1, isGrandRaffle: false };
+        return { stage: 'PROTECT', baseCashback: 0, raffles: 1, isGrandRaffle: false };
       }
       if (nextStreak >= 3) {
         const isChamp = ((borrower.goodMonthsTotal || 0) + 1) >= 6;
         return {
           stage: isChamp ? 'PROTECT+ & CHAMPION' : 'PROTECT+',
-          baseCashback: FULL_MONTHLY_CASHBACK_CAP,
+          baseCashback: 10,
           raffles: 3,
           isGrandRaffle: isChamp
         };
       }
-      return { stage: 'PROTECT', baseCashback: FULL_MONTHLY_CASHBACK_CAP, raffles: 1, isGrandRaffle: false };
+      return { stage: 'PROTECT', baseCashback: 0, raffles: 1, isGrandRaffle: false };
     }
 
     function formatPctDisplay(ratio) {
@@ -1292,8 +1308,12 @@ function getSharedBorrowers() {
         ? `${base.raffles} raffle entries + Grand Raffle`
         : `${base.raffles} raffle ${base.raffles === 1 ? 'entry' : 'entries'}`;
 
-      const label = `₱${cashback.toFixed(2)} (${pctDisplay} of ₱${base.baseCashback}) + ${raffleText}`;
-      const shortLabel = `₱${cashback.toFixed(2)} (${pctDisplay})`;
+      const label = base.baseCashback > 0
+        ? `₱${cashback.toFixed(2)} (${pctDisplay} of ₱${base.baseCashback}) + ${raffleText}`
+        : `🎟️ ${raffleText}`;
+      const shortLabel = base.baseCashback > 0
+        ? `₱${cashback.toFixed(2)} + ${base.raffles} raffle${base.raffles === 1 ? '' : 's'}`
+        : `${raffleText}`;
 
       return {
         stage: base.stage,
@@ -1315,13 +1335,19 @@ function getSharedBorrowers() {
       document.getElementById('confetti-pct-share').textContent = calc.ratio >= 0.9999
         ? '100% (Full Monthly)'
         : `${calc.pctDisplay} of Monthly Due`;
-      document.getElementById('confetti-cashback-val').textContent = `${php(calc.cashback)} (${calc.pctDisplay} of ₱${calc.baseCashback})`;
+
+      if (calc.baseCashback > 0) {
+        document.getElementById('confetti-cashback-val').textContent = `${php(calc.cashback)} (${calc.pctDisplay} of ₱${calc.baseCashback})`;
+        document.getElementById('confetti-rebate-amt').textContent = `+${php(calc.cashback)} + ${calc.raffleText}`;
+        document.getElementById('confetti-rebate-desc').textContent =
+          `You paid ${php(paidAmt)} (${calc.pctDisplay} of your full monthly due), earning ${calc.pctDisplay} of ₱${calc.baseCashback} = ${php(calc.cashback)} cashback + ${calc.raffleText} (${ref}).`;
+      } else {
+        document.getElementById('confetti-cashback-val').textContent = `PHP 0.00 (PROTECT Stage)`;
+        document.getElementById('confetti-rebate-amt').textContent = `+${calc.raffleText}`;
+        document.getElementById('confetti-rebate-desc').textContent =
+          `You paid ${php(paidAmt)} (${calc.pctDisplay} of your full monthly due) on time under PROTECT, earning ${calc.raffleText} (${ref}). Keep your streak to unlock PROTECT+ (₱10 + 3 raffles)!`;
+      }
       document.getElementById('confetti-raffle-val').textContent = `+${calc.raffleText}`;
-
-      document.getElementById('confetti-rebate-amt').textContent = `+${php(calc.cashback)} + ${calc.raffleText}`;
-
-      document.getElementById('confetti-rebate-desc').textContent =
-        `You paid ${php(paidAmt)} (${calc.pctDisplay} of your full monthly due), earning ${calc.pctDisplay} of ₱${calc.baseCashback} = ${php(calc.cashback)} cashback + ${calc.raffleText} (${ref}).`;
 
       const canvas = document.getElementById('confetti-canvas');
       canvas.innerHTML = '';
@@ -1436,10 +1462,10 @@ function getSharedBorrowers() {
       document.getElementById('vpay-cust-title').textContent = `${ctx.displayName} (${b.id})`;
       document.getElementById('vpay-wallet-bal').textContent = php(vState.walletBalance);
 
-      document.getElementById('vpay-daily-250-sub').textContent = d250Calc.shortLabel;
-      document.getElementById('vpay-daily-500-sub').textContent = d500Calc.shortLabel;
+      document.getElementById('vpay-daily-250-sub').textContent = d250Calc.baseCashback > 0 ? `₱${d250Calc.cashback.toFixed(2)} (${d250Calc.pctDisplay})` : d250Calc.pctDisplay;
+      document.getElementById('vpay-daily-500-sub').textContent = d500Calc.baseCashback > 0 ? `₱${d500Calc.cashback.toFixed(2)} (${d500Calc.pctDisplay})` : d500Calc.pctDisplay;
       document.getElementById('vpay-quarter-amt').textContent = php(quarterDue);
-      document.getElementById('vpay-quarter-sub').textContent = qtrCalc.shortLabel;
+      document.getElementById('vpay-quarter-sub').textContent = qtrCalc.baseCashback > 0 ? `₱${qtrCalc.cashback.toFixed(2)} (25%)` : '25% share';
 
       document.getElementById('vpay-semi-amt').textContent = php(b.semiDue);
       document.getElementById('vpay-semi-rebate').textContent = semiCalc.label;
@@ -1548,7 +1574,9 @@ function getSharedBorrowers() {
       vState.rewardPoints += pointsEarned;
       vState.raffleEntries += calc.raffles;
 
-      const notifRewardText = `+${php(calc.cashback)} (${calc.pctDisplay} of ₱${calc.baseCashback}) cashback & +${calc.raffleText}`;
+      const notifRewardText = calc.baseCashback > 0
+        ? `+${php(calc.cashback)} (${calc.pctDisplay} of ₱${calc.baseCashback}) cashback & +${calc.raffleText}`
+        : `+${calc.raffleText}`;
 
       vState.notifications.unshift({
         type: 'success',
@@ -1678,7 +1706,7 @@ function getSharedBorrowers() {
 
     function buildRebateRowsHtml(rebates) {
       if (!rebates.length) {
-        return `<p class="text-xs text-[#6C757D] text-center py-3">No RE-VYBE credits yet. Pay your Loan via VYBE eWallet to earn up to ₱50.00 cashback + raffle entries!</p>`;
+        return `<p class="text-xs text-[#6C757D] text-center py-3">No RE-VYBE credits yet. Pay your Loan via VYBE eWallet to earn stage cashback &amp; raffle entries!</p>`;
       }
       return rebates.map(r => `
         <div class="flex items-center justify-between py-2 border-b border-slate-100 last:border-0">
@@ -1703,14 +1731,12 @@ function getSharedBorrowers() {
       const person = ctx.person;
       const vState = getBorrowerVybeState(ctx.stateKey);
 
-      // Wallet & Rewards Summary
       document.getElementById('home-wallet-bal').textContent = Number(vState.walletBalance).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       document.getElementById('wallet-detail-bal').textContent = Number(vState.walletBalance).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       document.getElementById('home-rewards-pts').textContent = vState.rewardPoints;
       document.getElementById('rewards-big-pts').textContent = Number(vState.rewardPoints).toLocaleString('en-PH');
       document.getElementById('notif-badge').textContent = vState.notifications.length;
 
-      // Toggle Loan Card on Home (Completely hidden when not connected)
       const loanSec = document.getElementById('home-loan-section');
       const journeySec = document.getElementById('home-journey-section');
       const pastDueBanner = document.getElementById('vybe-pastdue-banner');
@@ -1740,7 +1766,7 @@ function getSharedBorrowers() {
           : 'px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-extrabold';
         document.getElementById('home-pay-cta').textContent = 'Pay Loan';
 
-        const totalLoan = Number(b.totalLoan) || 145920;
+        const totalLoan = Number(b.totalLoan) || 69504;
         const paidAmt = Math.max(0, totalLoan - Number(b.outstanding || 0));
         const pctOwned = Math.min(100, Math.max(5, Math.round((paidAmt / totalLoan) * 100)));
         const encourageMsg = getEncouragementForPercent(pctOwned);
@@ -1760,12 +1786,12 @@ function getSharedBorrowers() {
           ? 'RETAIN Streak (3 Mos. Post-Cure)'
           : 'PROTECT+ Streak (3 On-Time Mos.)';
         document.getElementById('home-streak-desc').innerHTML = b.inRetainPhase
-          ? 'Pay 100% monthly for <strong>₱50.00 cashback</strong> (or pro-rata % for partial payments) + 5 raffle entries.'
-          : 'Pay 100% monthly for <strong>₱50.00 cashback</strong> (or pro-rata % for partial payments) + streak raffle entries.';
+          ? 'Stay current 3 consecutive months post-cure for <strong>RETAIN (₱25 cashback + 5 raffle entries)</strong>.'
+          : 'Stay on time for 3 consecutive months to unlock <strong>PROTECT+ (₱10 cashback + 3 raffle entries)</strong>.';
         document.getElementById('home-streak-label').textContent = `${streak} / 3 Months`;
         document.getElementById('home-streak-bar').style.width = `${Math.min(100, Math.round((streak / 3) * 100))}%`;
 
-        document.getElementById('home-loan-unit').textContent = b.id;
+        document.getElementById('home-loan-unit').textContent = `${b.id} • ${b.unit}`;
         document.getElementById('home-loan-bal').textContent = php(b.outstanding);
       }
 
@@ -1810,10 +1836,10 @@ function getSharedBorrowers() {
       document.getElementById('profile-full-name').textContent = ctx.displayName.toUpperCase();
       document.getElementById('profile-loan-id').textContent = b
         ? `${b.id} • ${ctx.displayLocation}`
-        : ctx.displayLocation;
+        : `${person ? person.id : 'LN-2026-9001'} • ${ctx.displayLocation}`;
       document.getElementById('profile-connect-loan-sub').textContent = b
         ? `Connected: ${b.id}`
-        : 'Enter loan account number';
+        : `Enter loan account number (e.g., ${person ? person.id : 'LN-2026-9001'})`;
       const refSuffix = person ? person.id.slice(-4) : '9001';
       document.getElementById('profile-ref-code').textContent = `${ctx.displayName.slice(0, 3).toUpperCase()}${refSuffix}VYB`;
       document.getElementById('profile-autodebit-sub').textContent = !b
