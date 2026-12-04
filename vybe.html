@@ -173,6 +173,7 @@
             <div class="w-full h-1.5 rounded-full bg-amber-200/70 overflow-hidden">
               <div id="home-streak-bar" class="h-full bg-amber-500 rounded-full transition-all" style="width: 66%"></div>
             </div>
+            <p id="home-cycle-progress" class="hidden text-[10px] font-extrabold text-emerald-700"></p>
             <p id="home-streak-desc" class="text-[10px] text-amber-900/90">Stay on time for 3 consecutive months to unlock <strong>PROTECT+ (₱10 cashback + 3 raffle entries)</strong>.</p>
           </div>
 
@@ -1508,6 +1509,26 @@
       document.getElementById('vpay-live-rebate').textContent = `RE-VYBE: ${preview.label}`;
     }
 
+    function applyStreakMonthIncrement(target, priorDpd) {
+      if (priorDpd > 0) {
+        target.currentStreakMonths = 0;
+        target.inRetainPhase = true;
+      } else if (target.inRetainPhase) {
+        const nextVal = (target.currentStreakMonths || 0) + 1;
+        target.goodMonthsTotal = (target.goodMonthsTotal || 0) + 1;
+        if (nextVal > 3) {
+          target.inRetainPhase = false;
+          target.currentStreakMonths = 1;
+        } else {
+          target.currentStreakMonths = nextVal;
+        }
+      } else {
+        const nextVal = (target.currentStreakMonths || 0) + 1;
+        target.goodMonthsTotal = (target.goodMonthsTotal || 0) + 1;
+        target.currentStreakMonths = Math.min(3, nextVal);
+      }
+    }
+
     function processVybePayment(borrower, amount, isAutoDebit = false) {
       const ctx = getCurrentVybeContext();
       const vState = getBorrowerVybeState(ctx.stateKey);
@@ -1527,49 +1548,32 @@
       const monthlyDue = getMonthlyDueAmount(target);
       target.outstanding = Math.max(0, Math.round((target.outstanding - amount) * 100) / 100);
 
-      // Accumulate payments within the current monthly payment cycle
+      const isFullMonthly = (monthlyDue - amount) <= 0.01 && amount > 0;
       const prevPaidCycle = Number(target.paidThisCycle || 0);
-      const totalPaidCycle = Math.round((prevPaidCycle + amount) * 100) / 100;
-      const isCycleComplete = (monthlyDue - totalPaidCycle) <= 0.01;
-      const isFullMonthly = calc.ratio >= 0.9999;
-
-      if (isCycleComplete) {
-        target.daysLate = 0;
-      }
 
       let cadenceLabel = `${calc.pctDisplay} Partial`;
       if (isFullMonthly) cadenceLabel = '100% Full Monthly';
       else if (Math.abs(amount - target.semiDue) < 1) cadenceLabel = '50% Semi-Monthly';
       else if (amount <= 1000) cadenceLabel = `${calc.pctDisplay} Daily`;
 
-      // Apply streak credit whenever a full monthly amortization cycle is completed
-      if (isCycleComplete) {
-        // Carry over any excess payment into the next cycle and reset cycle accumulator
-        target.paidThisCycle = Math.max(0, Math.round((totalPaidCycle - monthlyDue) * 100) / 100);
+      if (isFullMonthly) {
+        // A full monthly payment adds 1 full streak count directly
+        target.daysLate = 0;
+        const extraOverMonthly = Math.max(0, Math.round((amount - monthlyDue) * 100) / 100);
+        target.paidThisCycle = Math.round((prevPaidCycle + extraOverMonthly) * 100) / 100;
         target.cycleStreakAwarded = false;
-
-        if (priorDpd > 0) {
-          // Cured from delinquency -> enters RETAIN phase at 0 / 3 post-cure months
-          target.currentStreakMonths = 0;
-          target.inRetainPhase = true;
-        } else if (target.inRetainPhase) {
-          // Post-cure RETAIN streak (0 -> 1 -> 2 -> 3/3 unlocked, then rolls to PROTECT)
-          const nextVal = (target.currentStreakMonths || 0) + 1;
-          target.goodMonthsTotal = (target.goodMonthsTotal || 0) + 1;
-          if (nextVal > 3) {
-            target.inRetainPhase = false;
-            target.currentStreakMonths = 1;
-          } else {
-            target.currentStreakMonths = nextVal;
-          }
-        } else {
-          // Standard PROTECT -> PROTECT+ streak (0 -> 1 -> 2 -> 3/3 unlocked)
-          const nextVal = (target.currentStreakMonths || 0) + 1;
-          target.goodMonthsTotal = (target.goodMonthsTotal || 0) + 1;
-          target.currentStreakMonths = Math.min(3, nextVal);
-        }
+        applyStreakMonthIncrement(target, priorDpd);
       } else {
-        target.paidThisCycle = totalPaidCycle;
+        // Small and semi-monthly payments count toward a full monthly cycle without adding a streak count until 100% of monthlyDue is reached
+        const totalPaidCycle = Math.round((prevPaidCycle + amount) * 100) / 100;
+        if ((monthlyDue - totalPaidCycle) <= 0.01) {
+          target.daysLate = 0;
+          target.paidThisCycle = Math.max(0, Math.round((totalPaidCycle - monthlyDue) * 100) / 100);
+          target.cycleStreakAwarded = false;
+          applyStreakMonthIncrement(target, priorDpd);
+        } else {
+          target.paidThisCycle = totalPaidCycle;
+        }
       }
 
       vState.rebates.unshift({
@@ -1811,6 +1815,17 @@
               : 'Stay on time for 3 consecutive months to unlock <strong>PROTECT+ (₱10 cashback + 3 raffle entries)</strong>.');
         document.getElementById('home-streak-label').textContent = `${streak} / 3 Months`;
         document.getElementById('home-streak-bar').style.width = `${Math.min(100, Math.round((streak / 3) * 100))}%`;
+
+        const cycleEl = document.getElementById('home-cycle-progress');
+        const paidCycle = Number(b.paidThisCycle || 0);
+        const monthlyDue = getMonthlyDueAmount(b);
+        if (paidCycle > 0 && paidCycle < monthlyDue) {
+          const cyclePct = Math.min(99, Math.round((paidCycle / monthlyDue) * 100));
+          cycleEl.textContent = `Current Month Progress: ${php(paidCycle)} / ${php(monthlyDue)} (${cyclePct}% toward next streak month)`;
+          cycleEl.classList.remove('hidden');
+        } else {
+          cycleEl.classList.add('hidden');
+        }
 
         document.getElementById('home-loan-unit').textContent = `${b.id} • ${b.unit}`;
         document.getElementById('home-loan-bal').textContent = php(b.outstanding);
