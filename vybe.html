@@ -1125,18 +1125,33 @@
       document.getElementById('vybe-revybe-info-modal').classList.add('hidden');
     }
 
-    function getSharedBorrowers() {
+function getSharedBorrowers() {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(STANDARD_BORROWERS_SEED));
         return STANDARD_BORROWERS_SEED;
       }
-      return JSON.parse(raw).filter(b => !b.isDecoy && b.id !== 'DECOY-001').map(b => ({
-        currentStreakMonths: b.daysLate === 0 ? 2 : 0,
-        inRetainPhase: false,
-        goodMonthsTotal: b.daysLate === 0 ? 5 : 2,
-        ...b
-      }));
+
+      const existing = JSON.parse(raw)
+        .filter(b => !b.isDecoy && b.id !== 'DECOY-001')
+        .map(b => ({
+          currentStreakMonths: b.daysLate === 0 ? 2 : 0,
+          inRetainPhase: false,
+          goodMonthsTotal: b.daysLate === 0 ? 5 : 2,
+          ...b
+        }));
+
+      // Automatically append any new borrowers from STANDARD_BORROWERS_SEED not yet in localStorage
+      const existingIds = new Set(existing.map(b => b.id));
+      const missingSeeds = STANDARD_BORROWERS_SEED.filter(s => !existingIds.has(s.id));
+
+      if (missingSeeds.length > 0) {
+        const merged = [...existing, ...missingSeeds];
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+        return merged;
+      }
+
+      return existing;
     }
 
     function saveSharedBorrowers(list) {
