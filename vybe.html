@@ -1263,9 +1263,8 @@
       if (dpd >= 1) {
         return { stage: 'RECOVER', baseCashback: 25, raffles: 5, isGrandRaffle: false };
       }
-      const nextStreak = borrower.cycleStreakAwarded
-        ? (borrower.currentStreakMonths || 0)
-        : (borrower.currentStreakMonths || 0) + 1;
+      const curStreak = Number(borrower.currentStreakMonths || 0);
+      const nextStreak = curStreak >= 3 ? 3 : curStreak + 1;
       if (borrower.inRetainPhase) {
         if (nextStreak >= 3) {
           return { stage: 'RETAIN', baseCashback: 25, raffles: 5, isGrandRaffle: false };
@@ -1529,8 +1528,9 @@
       target.outstanding = Math.max(0, Math.round((target.outstanding - amount) * 100) / 100);
 
       // Accumulate payments within the current monthly payment cycle
-      target.paidThisCycle = Math.round(((target.paidThisCycle || 0) + amount) * 100) / 100;
-      const isCycleComplete = (monthlyDue - target.paidThisCycle) <= 0.01;
+      const prevPaidCycle = Number(target.paidThisCycle || 0);
+      const totalPaidCycle = Math.round((prevPaidCycle + amount) * 100) / 100;
+      const isCycleComplete = (monthlyDue - totalPaidCycle) <= 0.01;
       const isFullMonthly = calc.ratio >= 0.9999;
 
       if (isCycleComplete) {
@@ -1542,27 +1542,34 @@
       else if (Math.abs(amount - target.semiDue) < 1) cadenceLabel = '50% Semi-Monthly';
       else if (amount <= 1000) cadenceLabel = `${calc.pctDisplay} Daily`;
 
-      // Only apply streak credit once the full monthly amortization is met within the cycle
-      if (isCycleComplete && !target.cycleStreakAwarded) {
-        target.cycleStreakAwarded = true;
+      // Apply streak credit whenever a full monthly amortization cycle is completed
+      if (isCycleComplete) {
+        // Carry over any excess payment into the next cycle and reset cycle accumulator
+        target.paidThisCycle = Math.max(0, Math.round((totalPaidCycle - monthlyDue) * 100) / 100);
+        target.cycleStreakAwarded = false;
 
         if (priorDpd > 0) {
+          // Cured from delinquency -> enters RETAIN phase at 0 / 3 post-cure months
           target.currentStreakMonths = 0;
           target.inRetainPhase = true;
         } else if (target.inRetainPhase) {
-          target.currentStreakMonths = (target.currentStreakMonths || 0) + 1;
+          // Post-cure RETAIN streak (0 -> 1 -> 2 -> 3/3 unlocked, then rolls to PROTECT)
+          const nextVal = (target.currentStreakMonths || 0) + 1;
           target.goodMonthsTotal = (target.goodMonthsTotal || 0) + 1;
-          if (target.currentStreakMonths >= 3) {
-            target.currentStreakMonths = 0;
+          if (nextVal > 3) {
             target.inRetainPhase = false;
+            target.currentStreakMonths = 1;
+          } else {
+            target.currentStreakMonths = nextVal;
           }
         } else {
-          target.currentStreakMonths = (target.currentStreakMonths || 0) + 1;
+          // Standard PROTECT -> PROTECT+ streak (0 -> 1 -> 2 -> 3/3 unlocked)
+          const nextVal = (target.currentStreakMonths || 0) + 1;
           target.goodMonthsTotal = (target.goodMonthsTotal || 0) + 1;
-          if (target.currentStreakMonths >= 3) {
-            target.currentStreakMonths = 0;
-          }
+          target.currentStreakMonths = Math.min(3, nextVal);
         }
+      } else {
+        target.paidThisCycle = totalPaidCycle;
       }
 
       vState.rebates.unshift({
@@ -1790,13 +1797,18 @@
         document.getElementById('vybe-modal-total-amt').textContent = `Goal: ${php(totalLoan)}`;
         document.getElementById('vybe-modal-journey-encourage').textContent = encourageMsg;
 
-        const streak = b.currentStreakMonths || 0;
+        const streak = Math.min(3, Number(b.currentStreakMonths || 0));
+        const isUnlocked = streak >= 3;
         document.getElementById('home-streak-title').textContent = b.inRetainPhase
-          ? 'RETAIN Streak (3 Mos. Post-Cure)'
-          : 'PROTECT+ Streak (3 On-Time Mos.)';
+          ? (isUnlocked ? 'RETAIN Unlocked! (3 / 3 Mos.)' : 'RETAIN Streak (3 Mos. Post-Cure)')
+          : (isUnlocked ? 'PROTECT+ Unlocked! (3 / 3 Mos.)' : 'PROTECT+ Streak (3 On-Time Mos.)');
         document.getElementById('home-streak-desc').innerHTML = b.inRetainPhase
-          ? 'Stay current 3 consecutive months post-cure for <strong>RETAIN (₱25 cashback + 5 raffle entries)</strong>.'
-          : 'Stay on time for 3 consecutive months to unlock <strong>PROTECT+ (₱10 cashback + 3 raffle entries)</strong>.';
+          ? (isUnlocked
+              ? '<strong>RETAIN Active!</strong> You earn <strong>₱25 cashback + 5 raffle entries</strong> on your on-time monthly payments.'
+              : 'Stay current 3 consecutive months post-cure for <strong>RETAIN (₱25 cashback + 5 raffle entries)</strong>.')
+          : (isUnlocked
+              ? '<strong>PROTECT+ Active!</strong> You earn <strong>₱10 cashback + 3 raffle entries</strong> on every on-time monthly payment.'
+              : 'Stay on time for 3 consecutive months to unlock <strong>PROTECT+ (₱10 cashback + 3 raffle entries)</strong>.');
         document.getElementById('home-streak-label').textContent = `${streak} / 3 Months`;
         document.getElementById('home-streak-bar').style.width = `${Math.min(100, Math.round((streak / 3) * 100))}%`;
 
