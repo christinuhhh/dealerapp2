@@ -19,7 +19,7 @@
     <span id="toast-msg">Updated</span>
   </div>
 
-  <!-- Top Bar & Demo Switcher -->
+ <!-- Top Bar & Demo Switcher -->
   <header class="bg-[#1D292A] text-white px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
     <div>
       <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">BPI Retail Loans Group (RLG)</span>
@@ -29,6 +29,7 @@
       <button type="button" onclick="simulateBatchAging()" class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 text-xs font-bold">+30 DPD Batch Aging</button>
       <button type="button" onclick="resetBalancedPortfolio()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold">Reset Portfolio</button>
       <div class="h-4 w-px bg-slate-600 mx-1"></div>
+      <button type="button" id="topDisconnectBtn" onclick="disconnectLoan()" class="px-2.5 py-1 rounded bg-red-600/80 hover:bg-red-600 text-xs font-bold text-white transition" title="Demo: Disconnect active loan in VYBE">Disconnect</button>
       <a href="vybe.html" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-xs font-bold">VYBE</a>
       <a href="dashboard.html" class="px-2.5 py-1 rounded bg-[#C8102E] text-xs font-bold">RLG</a>
     </div>
@@ -215,6 +216,8 @@ const STANDARD_BORROWERS_SEED = [
           ...b
         }));
 
+      
+
       const existingIds = new Set(existing.map(b => b.id));
       const missingSeeds = STANDARD_BORROWERS_SEED.filter(s => !existingIds.has(s.id));
 
@@ -241,6 +244,7 @@ const STANDARD_BORROWERS_SEED = [
     function getSharedLogs() {
       return JSON.parse(localStorage.getItem(LOGS_KEY) || '[]');
     }
+
 
     function getActionsStore() {
       const raw = localStorage.getItem(ACTIONS_KEY);
@@ -911,6 +915,38 @@ const STANDARD_BORROWERS_SEED = [
     window.addEventListener('focus', renderDashboard);
 
     renderDashboard();
+
+    function disconnectLoan() {
+      localStorage.removeItem('bpi_rlg_active_customer_id_v3');
+      localStorage.removeItem('vybe_active_loan_id');
+
+      if (typeof activeBorrowerId !== 'undefined') activeBorrowerId = null;
+      if (typeof selectedCustomerId !== 'undefined') selectedCustomerId = null;
+
+      const loanInput = document.getElementById('loanAccountInput') || document.getElementById('connectLoanInput');
+      if (loanInput) loanInput.value = '';
+
+      updateDisconnectBtn();
+      location.reload();
+    }
+
+    function updateDisconnectBtn() {
+      const btn = document.getElementById('topDisconnectBtn');
+      if (!btn) return;
+
+      const hasLoan = Boolean(
+        localStorage.getItem('bpi_rlg_active_customer_id_v3') ||
+        localStorage.getItem('vybe_active_loan_id') ||
+        (typeof activeBorrowerId !== 'undefined' && activeBorrowerId) ||
+        (typeof selectedCustomerId !== 'undefined' && selectedCustomerId)
+      );
+
+      btn.disabled = !hasLoan;
+      btn.classList.toggle('opacity-40', !hasLoan);
+      btn.classList.toggle('cursor-not-allowed', !hasLoan);
+    }
+
+    updateDisconnectBtn();
   </script>
 </body>
 </html>

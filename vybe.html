@@ -71,10 +71,13 @@
       <span id="toast-msg" class="leading-snug">Updated</span>
     </div>
 
-    <!-- TOP BAR -->
+<!-- TOP BAR -->
     <div class="bg-[#1D1E20] text-white px-4 py-2 border-b border-slate-700 flex items-center justify-between gap-2">
       <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">VYBE Customer View</span>
-      <a href="dashboard.html" class="px-2.5 py-0.5 rounded bg-white/10 hover:bg-white/20 text-[10px] font-bold text-white">RLG</a>
+      <div class="flex items-center gap-1.5">
+        <button type="button" id="topDisconnectBtn" onclick="disconnectLoan()" class="px-2.5 py-0.5 rounded bg-red-600/80 hover:bg-red-600 text-[10px] font-bold text-white transition" title="Demo: Disconnect current loan">Disconnect</button>
+        <a href="dashboard.html" class="px-2.5 py-0.5 rounded bg-white/10 hover:bg-white/20 text-[10px] font-bold text-white">RLG</a>
+      </div>
     </div>
 
     <!-- =============================================================== -->
@@ -1928,6 +1931,38 @@
     window.addEventListener('focus', renderVybeApp);
 
     renderVybeApp();
+
+    function disconnectLoan() {
+      localStorage.removeItem('bpi_rlg_active_customer_id_v3');
+      localStorage.removeItem('vybe_active_loan_id');
+
+      if (typeof activeBorrowerId !== 'undefined') activeBorrowerId = null;
+      if (typeof selectedCustomerId !== 'undefined') selectedCustomerId = null;
+
+      const loanInput = document.getElementById('loanAccountInput') || document.getElementById('connectLoanInput');
+      if (loanInput) loanInput.value = '';
+
+      updateDisconnectBtn();
+      location.reload();
+    }
+
+    function updateDisconnectBtn() {
+      const btn = document.getElementById('topDisconnectBtn');
+      if (!btn) return;
+
+      const hasLoan = Boolean(
+        localStorage.getItem('bpi_rlg_active_customer_id_v3') ||
+        localStorage.getItem('vybe_active_loan_id') ||
+        (typeof activeBorrowerId !== 'undefined' && activeBorrowerId) ||
+        (typeof selectedCustomerId !== 'undefined' && selectedCustomerId)
+      );
+
+      btn.disabled = !hasLoan;
+      btn.classList.toggle('opacity-40', !hasLoan);
+      btn.classList.toggle('cursor-not-allowed', !hasLoan);
+    }
+
+    updateDisconnectBtn();
   </script>
 </body>
 </html>
