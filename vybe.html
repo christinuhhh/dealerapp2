@@ -71,7 +71,7 @@
       <span id="toast-msg" class="leading-snug">Updated</span>
     </div>
 
-<!-- TOP BAR -->
+    <!-- TOP BAR -->
     <div class="bg-[#1D1E20] text-white px-4 py-2 border-b border-slate-700 flex items-center justify-between gap-2">
       <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">VYBE Customer View</span>
       <div class="flex items-center gap-1.5">
@@ -658,7 +658,7 @@
     </div>
   </div>
 
-  <!-- MODAL 0B: RE-VYBE REWARDS SYSTEM EXPLAINER (MATCHED TO SCREENSHOT) -->
+  <!-- MODAL 0B: RE-VYBE REWARDS SYSTEM EXPLAINER -->
   <div id="vybe-revybe-info-modal" onclick="if(event.target===this) closeRevybeInfoModal()" class="fixed inset-0 z-[85] hidden bg-black/65 flex items-end justify-center">
     <div class="bg-white w-full max-w-[430px] rounded-t-3xl p-5 space-y-3.5 max-h-[88vh] overflow-y-auto">
       <div class="flex items-center justify-between">
@@ -825,7 +825,6 @@
         <p id="confetti-rebate-amt" class="text-xl font-extrabold text-emerald-600 mt-1">+1 raffle entry</p>
       </div>
 
-      <!-- Exact Cashback & Raffle Summary Box -->
       <div class="p-3 rounded-2xl bg-[#F8F9FA] border border-slate-200 text-left text-xs space-y-1.5">
         <div class="flex justify-between">
           <span class="text-[#6C757D]">Stage / Segment:</span>
@@ -1254,13 +1253,6 @@
       document.getElementById('tier-modal-range').textContent = tier.rangeText;
     }
 
-    // EXACT RE-VYBE REWARDS MATRIX FROM SCREENSHOT:
-    // PROTECT: ₱0 + 1 raffle entry
-    // PROTECT+: ₱10 + 3 raffle entries
-    // RECOVER (1-30 DPD): ₱25 + 5 raffle entries
-    // RECOVER+ (31-90 DPD): ₱50 + 10 raffle entries
-    // RETAIN (Post-cure 3 mos): ₱25 + 5 raffle entries
-    // CHAMPION (6-12 mos discipline): Grand raffle
     function getStageBaseReward(borrower) {
       const dpd = Number(borrower.daysLate) || 0;
       if (dpd > 30) {
@@ -1839,10 +1831,10 @@
       document.getElementById('profile-full-name').textContent = ctx.displayName.toUpperCase();
       document.getElementById('profile-loan-id').textContent = b
         ? `${b.id} • ${ctx.displayLocation}`
-        : `${person ? person.id : 'LN-2026-9001'} • ${ctx.displayLocation}`;
+        : ctx.displayLocation;
       document.getElementById('profile-connect-loan-sub').textContent = b
         ? `Connected: ${b.id}`
-        : `Enter loan account number (e.g., ${person ? person.id : 'LN-2026-9001'})`;
+        : 'Enter loan account number';
       const refSuffix = person ? person.id.slice(-4) : '9001';
       document.getElementById('profile-ref-code').textContent = `${ctx.displayName.slice(0, 3).toUpperCase()}${refSuffix}VYB`;
       document.getElementById('profile-autodebit-sub').textContent = !b
@@ -1920,6 +1912,29 @@
             </div>
           `).join('')
         : `<p class="text-[#6C757D] text-center py-3">No loan payments made from VYBE eWallet yet.</p>`;
+
+      updateDisconnectBtn();
+    }
+
+    function disconnectLoan() {
+      const ctx = getCurrentVybeContext();
+      if (ctx.person) {
+        setLoanConnectedForPerson(ctx.person.id, false);
+      }
+      renderVybeApp();
+      showToast('Loan disconnected. Go to Profile → Connect Loan to re-link.');
+    }
+
+    function updateDisconnectBtn() {
+      const btn = document.getElementById('topDisconnectBtn');
+      if (!btn) return;
+
+      const ctx = getCurrentVybeContext();
+      const hasLoan = Boolean(ctx.loan);
+
+      btn.disabled = !hasLoan;
+      btn.classList.toggle('opacity-40', !hasLoan);
+      btn.classList.toggle('cursor-not-allowed', !hasLoan);
     }
 
     window.addEventListener('storage', (e) => {
@@ -1931,36 +1946,6 @@
     window.addEventListener('focus', renderVybeApp);
 
     renderVybeApp();
-
-function disconnectLoan() {
-  // 1. Set an explicit flag so VYBE stays disconnected on reload
-  localStorage.setItem('vybe_loan_disconnected_v3', 'true');
-
-  // 2. Remove all active customer keys
-  localStorage.removeItem('bpi_rlg_active_customer_id_v3');
-  localStorage.removeItem('vybe_active_loan_id');
-
-  // 3. Reload so VYBE opens in the disconnected state
-  location.reload();
-}
-
-    function updateDisconnectBtn() {
-      const btn = document.getElementById('topDisconnectBtn');
-      if (!btn) return;
-
-      const hasLoan = Boolean(
-        localStorage.getItem('bpi_rlg_active_customer_id_v3') ||
-        localStorage.getItem('vybe_active_loan_id') ||
-        (typeof activeBorrowerId !== 'undefined' && activeBorrowerId) ||
-        (typeof selectedCustomerId !== 'undefined' && selectedCustomerId)
-      );
-
-      btn.disabled = !hasLoan;
-      btn.classList.toggle('opacity-40', !hasLoan);
-      btn.classList.toggle('cursor-not-allowed', !hasLoan);
-    }
-
-    updateDisconnectBtn();
   </script>
 </body>
 </html>
